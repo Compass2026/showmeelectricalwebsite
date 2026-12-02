@@ -110,6 +110,7 @@ export const residential: ServicePageContent = {
           "One breaker trips over and over, won't reset, or is warm to the touch.",
         solution:
           "We work out whether it's the breaker, the circuit or what's plugged into it, and replace the failing part rather than the whole panel when that's the right call.",
+        href: "/services/residential/circuit-breaker-replacement",
       },
       {
         name: "Home Rewiring",
@@ -117,6 +118,7 @@ export const residential: ServicePageContent = {
           "An older home with two-prong outlets, aluminum wiring, buzzing switches, or lights that dim under load.",
         solution:
           "Full or partial rewiring, brought up to current code and inspected, so the house can safely carry what you plug into it.",
+        href: "/services/residential/home-rewiring",
       },
       {
         name: "New Construction Wiring",
@@ -166,6 +168,7 @@ export const residential: ServicePageContent = {
           "A new electric vehicle and a garage with a standard outlet that takes all night to charge it.",
         solution:
           "Level 2 charger circuits and installation, with a look at whether your panel has the capacity to carry it.",
+        href: "/services/residential/ev-charger-installation",
       },
       {
         name: "Generator Installation",

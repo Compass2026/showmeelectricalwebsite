@@ -30,10 +30,16 @@ export const homePage = {
      * Primary keyword from the approved taxonomy: "electrician st louis"
      * (260/mo). Supporting: st louis electrician, electrical contractor st
      * louis, emergency electrician st louis (D-001; no availability claim).
+     *
+     * Refreshed 2026-12 (Compass CRM, December website updates) for the
+     * approved core keyword "electrician near me" (Search Console: average
+     * position 11, Nov 2026): the description and hero body now answer
+     * "is there an electrician near me" with the shop and the coverage —
+     * both already published on /service-area. Title unchanged.
      */
     title: "Electrician in St. Louis, MO | Show Me Electrical",
     description:
-      "Owner-led by a Master Electrician serving the Greater St. Louis area: residential, commercial, industrial and emergency electrical work. Free consultation.",
+      "Looking for an electrician near you in St. Louis? Owner-led by a Master Electrician, serving the Greater St. Louis area from Affton. Free consultation.",
   },
   services: {
     eyebrow: "What we do",
@@ -80,7 +86,7 @@ export const hero = {
   headline: "Powering St. Louis homes and businesses",
   headlineAccent: "done right the first time.",
   /** Source: live homepage subhead, condensed to two lines. */
-  body: "Owner-led electrical contractor for residential, commercial and industrial work across the Greater St. Louis area. Free consultations, straight answers, code-compliant work.",
+  body: "Your local, owner-led electrician for residential, commercial and industrial work — from our shop in Affton across St. Louis City and County, the surrounding counties, and Edwardsville and Belleville, IL. Free consultations, straight answers, code-compliant work.",
   /**
    * HERO PHOTOGRAPHY — one to three frames, crossfading in CSS
    * (`.hero-slide-2` / `.hero-slide-3`, app/globals.css).

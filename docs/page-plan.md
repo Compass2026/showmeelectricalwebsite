@@ -71,7 +71,7 @@ same call returned the map's 260/mo, confirming the location).
 Numbers are the taxonomy's. Volumes are the map's. None exist on the live
 site, so there are no existing URLs and no redirects.
 
-Status: **1 of 22 child pages built** (#3, as the template's representative
+Status: **4 of 22 child pages built** (#3 as the template's representative page; #4, #5 and #12 in the December 2026 website updates) (#3, as the template's representative
 individual-service page). The other 21 remain planned client work, separate
 from template acceptance; each needs its own sourced content file before it
 is registered in `content/services/index.ts` `serviceDetailPages`.
@@ -83,15 +83,15 @@ is registered in `content/services/index.ts` `serviceDetailPages`.
 | 1 | Electrical Repair & Troubleshooting | electrical repair st louis | low | `/services/residential/electrical-repair` |
 | 2 | Emergency Electrical Service | emergency electrician st louis | 20 · **money kw #4** | `/services/residential/emergency-electrical-service` |
 | 3 | Electrical Panel Upgrades & Replacement | electrical panel upgrade st louis | <10 · **money kw #5** | `/services/residential/electrical-panel-upgrades` ✅ Built (template Batch B — the representative child page; content from the hub's approved copy only) |
-| 4 | Circuit Breaker Repair & Replacement | circuit breaker replacement st louis | low | `/services/residential/circuit-breaker-replacement` |
-| 5 | Home Rewiring | home rewiring st louis | 10 | `/services/residential/home-rewiring` |
+| 4 | Circuit Breaker Repair & Replacement | circuit breaker replacement st louis | low | `/services/residential/circuit-breaker-replacement` ✅ Built 2026-12 (Compass CRM website updates; content from the hub's approved copy and the client's own posts only) |
+| 5 | Home Rewiring | home rewiring st louis | 10 | `/services/residential/home-rewiring` ✅ Built 2026-12 (Compass CRM website updates; content from the hub's approved copy and the client's own posts only) |
 | 6 | New Construction Wiring | new construction electrical st louis | low | `/services/residential/new-construction-wiring` |
 | 7 | Remodel & Home Addition Electrical | remodel electrician st louis | low | `/services/residential/remodel-and-addition-electrical` |
 | 8 | Lighting & Fixture Installation | light fixture installation st louis | low | `/services/residential/lighting-installation` |
 | 9 | Ceiling Fan Installation | ceiling fan installation st louis | 40 · best service term | `/services/residential/ceiling-fan-installation` |
 | 10 | Outlet & Switch Installation | outlet installation st louis | low | `/services/residential/outlet-and-switch-installation` |
 | 11 | Smart Home & Security Wiring | smart home wiring st louis | low | `/services/residential/smart-home-wiring` |
-| 12 | EV Charger Installation | ev charger installation st louis | 20 | `/services/residential/ev-charger-installation` |
+| 12 | EV Charger Installation | ev charger installation st louis | 20 | `/services/residential/ev-charger-installation` ✅ Built 2026-12 (Compass CRM website updates; content from the hub's approved copy and the client's own posts only) |
 | 13 | Generator Installation | generator installation st louis | 10 | `/services/residential/generator-installation` |
 
 Emergency service (#2) sits under residential per the taxonomy, though it is
