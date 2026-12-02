@@ -3,6 +3,9 @@ import { residential } from "./residential";
 import { commercial } from "./commercial";
 import { industrial } from "./industrial";
 import { electricalPanelUpgrades } from "./electrical-panel-upgrades";
+import { circuitBreakerReplacement } from "./circuit-breaker-replacement";
+import { homeRewiring } from "./home-rewiring";
+import { evChargerInstallation } from "./ev-charger-installation";
 
 /**
  * REGISTRY OF IMPLEMENTED SERVICE PAGES.
@@ -31,6 +34,9 @@ export const servicePages: readonly ServicePageContent[] = [
 
 export const serviceDetailPages: readonly ServicePageContent[] = [
   electricalPanelUpgrades,
+  circuitBreakerReplacement,
+  homeRewiring,
+  evChargerInstallation,
 ];
 
 export const allServicePages: readonly ServicePageContent[] = [
