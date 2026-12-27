@@ -2,4 +2,1384 @@
 // the CRM rewrites only the JSON array between the begin/end markers below.
 import type { Article } from "../../../../content/blog/types";
 
-export const compassPosts: Article[] = /* compass:begin */ [] /* compass:end */;
+export const compassPosts: Article[] = /* compass:begin */ [
+  {
+    "slug": "kitchen-pendant-lights-off-center",
+    "path": "/blog/kitchen-pendant-lights-off-center",
+    "title": "Why Do My Kitchen Pendants Look Off Center?",
+    "seo": {
+      "title": "Kitchen Pendant Placement in St. Louis",
+      "description": "A St. Louis electrician’s planning guide to island pendants, seating, ceiling locations and the view from the next room."
+    },
+    "publishedAt": "2026-12-02",
+    "excerpt": "A St. Louis electrician’s planning guide to island pendants, seating, ceiling locations and the view from the next room.",
+    "tldr": "Choose the sightline that matters most, then compare the island, seating and ceiling plan before ordering fixtures. The center of a room can be a long way from the center of the work.",
+    "heroImage": {
+      "src": "/blog/images/kitchen-pendant-lights-off-center-75f028177e91.webp",
+      "alt": "Glass pendant lights above a white kitchen island",
+      "width": 2048,
+      "height": 1535,
+      "illustrative": false
+    },
+    "body": [
+      {
+        "type": "p",
+        "text": "The pendant looks centered from the sink. From the dining table it seems to drift toward the refrigerator. The electrician measures from the walls and the numbers check out. How can all three things be true?"
+      },
+      {
+        "type": "p",
+        "text": "A finished kitchen has several centerlines. The room has one, the cabinet run has another and the stone overhang may put the middle of the countertop several inches beyond the center of the cabinets. Any of those lines can be a perfectly reasonable place to start. Only one may look right from the chair where you have breakfast every morning."
+      },
+      {
+        "type": "h2",
+        "text": "Decide what the lights belong to"
+      },
+      {
+        "type": "p",
+        "text": "Imagine a long island with a prep sink near one end and three stools at the other. If the pendants belong to the seating area, a pair centered over the stools may make sense. If they light the entire counter, shifting them toward the stools could leave the prep area in shadow. A third option is separate work lighting and a single decorative fixture over the gathering spot."
+      },
+      {
+        "type": "p",
+        "text": [
+          "Take a straight-on photo from the entrance and another from the adjoining room. Draw the outline of each option over the photos. For a ",
+          {
+            "type": "link",
+            "text": "residential lighting visit",
+            "href": "/services/residential"
+          },
+          ", those pictures give the electrician a much better question to answer than “How far apart do you usually put them?”"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Work with the finished dimensions"
+      },
+      {
+        "type": "p",
+        "text": "An installer looking at open framing may have only a cabinet drawing. Ask the kitchen designer for a plan showing the actual edge of the finished top, including any waterfall end, curved corner or extension. Mark which faces have finished panels. A later change to a panel or overhang can move the visual center after the ceiling locations have been chosen."
+      },
+      {
+        "type": "p",
+        "text": "Add the light's widest dimension to that drawing. Two thin glass cylinders and two broad metal shades may share the same center points yet feel completely different. Lay paper circles the size of the shades on the counter. Sit down, walk around the island and see how the circles relate to the sink and stools."
+      },
+      {
+        "type": "h2",
+        "text": "Look beyond the bulb count"
+      },
+      {
+        "type": "p",
+        "text": "A wide opaque shade sends light in a different direction from a clear globe. A person standing at the edge of the island can also block a light behind them. Tell the electrician where you stand to chop vegetables, read a recipe or pack lunches."
+      },
+      {
+        "type": "p",
+        "text": [
+          "The Department of Energy's ",
+          {
+            "type": "link",
+            "text": "consumer lighting guide",
+            "href": "https://www.energy.gov/sites/default/files/2021-08/ES-EE%20Lighting_080921_0.pdf#page=1"
+          },
+          " explains how light output and color appearance differ. Compare those details alongside the shade. If the kitchen opens to a family room, include the lights you usually leave on there in the comparison."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Price the ceiling work separately"
+      },
+      {
+        "type": "p",
+        "text": [
+          "Keeping existing locations can save a ceiling repair. Moving one location may require access, patching and repainting beyond the width of the fixture. Ask what the installer expects to find above the island and who handles the finish work. In an older kitchen, ",
+          {
+            "type": "link",
+            "text": "signs of aging wiring",
+            "href": "/blog/top-5-signs-your-home-needs-electrical-rewiring"
+          },
+          " can also change what the electrician needs to evaluate."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "A useful quote gives you two choices you can actually compare. One uses the current locations with different fixtures. The other moves them to suit the finished island and identifies the additional work."
+      },
+      {
+        "type": "p",
+        "text": [
+          "If you're planning a lighting change in the ",
+          {
+            "type": "link",
+            "text": "St. Louis service area",
+            "href": "/service-area"
+          },
+          ", ",
+          {
+            "type": "link",
+            "text": "send Show Me Electrical",
+            "href": "/contact"
+          },
+          " the countertop drawing, the fixture dimensions and your two photos. Tell us which view bothered you first. That's often the quickest way to find the line worth preserving."
+        ]
+      }
+    ],
+    "compass": {
+      "release_hash": "sha256:00fb5a3955ee06b463105d7aab44cc3109923db2397bb413bc973059cb436ed3",
+      "draft_id": "10cbb9fa-829c-535d-b744-aeddae40a3ff",
+      "draft_version": 1,
+      "keyword_id": "ea7e4fc3-ae27-4437-b94f-25a0a6bf350d"
+    }
+  },
+  {
+    "slug": "conference-room-lighting-video-calls",
+    "path": "/blog/conference-room-lighting-video-calls",
+    "title": "Why Does a Bright Conference Room Look Dark on Camera?",
+    "seo": {
+      "title": "Conference Room Lighting for Better Video Calls",
+      "description": "Plan a St. Louis conference room lighting assessment with a short camera test, a daylight comparison and a list of control settings."
+    },
+    "publishedAt": "2026-12-04",
+    "excerpt": "Plan a St. Louis conference room lighting assessment with a short camera test, a daylight comparison and a list of control settings.",
+    "tldr": "Check a recording from the far end of the call. Compare faces, the presentation screen and the whiteboard separately before asking for a change to the room lighting.",
+    "heroImage": {
+      "src": "/blog/images/conference-room-lighting-video-calls-834cac31bcd8.webp",
+      "alt": "Conference table below recessed lights and a lit ceiling border",
+      "width": 2048,
+      "height": 1024,
+      "illustrative": false
+    },
+    "body": [
+      {
+        "type": "p",
+        "text": "The wall behind the presenter looks terrific. The presenter looks like a silhouette. Someone turns on the overhead lights, and now the far end of the table is easier to see but a white stripe runs straight through the quarterly numbers on the screen."
+      },
+      {
+        "type": "p",
+        "text": "A conference room can have enough light to read a handout and still perform poorly on a call. Before you replace a ceiling full of fixtures, spend a few minutes looking at the room from the other end of the meeting."
+      },
+      {
+        "type": "h2",
+        "text": "Put a remote colleague in charge of the test"
+      },
+      {
+        "type": "p",
+        "text": "Ask someone outside the room to join a test call. Use a blank presentation and a volunteer, with permission, so the test captures no client information. Leave the camera in its usual position. Have the volunteer sit near the display, in the middle and at the far end."
+      },
+      {
+        "type": "p",
+        "text": "Write down where the face becomes difficult to read. Does the problem follow the person, stay with one chair or appear only when the window enters the shot? Test the same seats with the blinds in their normal afternoon position. A phone photo taken beside the camera can help document the layout, but the remote participant sees the actual image your clients receive."
+      },
+      {
+        "type": "h2",
+        "text": "Separate the three jobs"
+      },
+      {
+        "type": "p",
+        "text": "People need light on their faces. A paper agenda needs light on the table. A display needs a clear reflection-free view from the seats people use. Those needs can compete, especially with a polished table or a glass wall."
+      },
+      {
+        "type": "p",
+        "text": [
+          "OSHA's ",
+          {
+            "type": "link",
+            "text": "workstation environment guidance",
+            "href": "https://www.osha.gov/etools/computer-workstations/workstation-environment"
+          },
+          " illustrates how the position of a light source relative to a screen affects glare. Try the same reasoning from each seat. If the reflection moves when you change seats, identify the surface you see reflected. Replacing the screen might leave the problem exactly where it was."
+        ]
+      },
+      {
+        "type": "p",
+        "text": [
+          "A ",
+          {
+            "type": "link",
+            "text": "commercial electrician",
+            "href": "/services/commercial"
+          },
+          " can review which fixtures operate together. An audiovisual specialist can review camera placement, exposure settings and display position. Sharing the same test results helps each trade concentrate on its part."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Give each meeting a starting setting"
+      },
+      {
+        "type": "p",
+        "text": "A small office might need only two settings. In discussion mode, people take notes and look at one another. In presentation mode, the screen takes priority, but the speaker still needs to be visible. If the team often uses a whiteboard, add a third test with someone writing at the board."
+      },
+      {
+        "type": "p",
+        "text": "Describe the desired result in ordinary language. “The client should see the person standing beside the screen” gives a clearer target than a dimmer percentage. Ask whether existing controls can support each setting before pricing additional control groups."
+      },
+      {
+        "type": "h2",
+        "text": "Repeat the meeting before accepting the work"
+      },
+      {
+        "type": "p",
+        "text": "Use the same volunteer, seats and sample slides. Have someone who missed the installation start a call without coaching. If they can't find the right controls, ask for labels or a brief demonstration while the installer is there."
+      },
+      {
+        "type": "p",
+        "text": [
+          "For a St. Louis office, check ",
+          {
+            "type": "link",
+            "text": "local service coverage",
+            "href": "/service-area"
+          },
+          " and collect a floor plan, photos of the existing controls and a list of meeting types. If the room shares lighting with an open office, include that detail in your ",
+          {
+            "type": "link",
+            "text": "request to Show Me Electrical",
+            "href": "/contact"
+          },
+          ". It can explain why dimming the presentation room also changes someone else's workday."
+        ]
+      }
+    ],
+    "compass": {
+      "release_hash": "sha256:a15a85d5f2fb4c251c9ca007cc9e409936fed2b4a87c38ac3e4518b88761ef26",
+      "draft_id": "5b3bf112-cb81-5d9e-9228-4d1e20f5257c",
+      "draft_version": 1,
+      "keyword_id": "b664caaa-a102-5370-af1b-6a405210ccb9"
+    }
+  },
+  {
+    "slug": "outlet-placement-furniture-floor-plan",
+    "path": "/blog/outlet-placement-furniture-floor-plan",
+    "title": "Where Will the Outlets Be After the Furniture Arrives?",
+    "seo": {
+      "title": "Planning Outlet Locations Around Furniture",
+      "description": "Use a furnished floor plan to discuss outlet installation in St. Louis before a sofa, desk or built-in makes a receptacle hard to reach."
+    },
+    "publishedAt": "2026-12-07",
+    "excerpt": "Use a furnished floor plan to discuss outlet installation in St. Louis before a sofa, desk or built-in makes a receptacle hard to reach.",
+    "tldr": "Put the largest pieces of furniture on the floor plan and mark where each device will actually be used. Have the electrician check those preferences against the requirements for the room.",
+    "heroImage": {
+      "src": "/blog/images/outlet-placement-furniture-floor-plan-6047f793d44e.webp",
+      "alt": "Wall framing with wiring and boxes before drywall",
+      "width": 1536,
+      "height": 2048,
+      "illustrative": false
+    },
+    "body": [
+      {
+        "type": "p",
+        "text": "A receptacle behind a headboard can be exactly where the drawing says it belongs. That is small comfort when you have to pull the bed away from the wall every time a phone charger stops working."
+      },
+      {
+        "type": "p",
+        "text": "On a bare floor plan, every wall is available. Once the furniture arrives, the usable parts might be two short stretches beside a bed and a narrow gap between a bookcase and the door. Those stretches deserve attention early in a remodel."
+      },
+      {
+        "type": "h2",
+        "text": "Draw the furniture you already own"
+      },
+      {
+        "type": "p",
+        "text": "Start with the outside measurements of the largest pieces. Include the arms of the sectional, the legs of the console and the full width of a bed frame. A mattress dimension alone may leave out a wide upholstered surround. Mark the direction a recliner moves and the area a desk chair needs."
+      },
+      {
+        "type": "p",
+        "text": "Now draw the small things. A reading lamp beside the sofa, a vacuum dock in the hall and a laptop at the breakfast table often tell you more about everyday power needs than the biggest appliances do."
+      },
+      {
+        "type": "p",
+        "text": [
+          "Take that marked plan to your ",
+          {
+            "type": "link",
+            "text": "residential electrician",
+            "href": "/services/residential"
+          },
+          ". The electrician can explain which locations are required and where an additional outlet might solve a practical problem. Treat furniture preferences as input to the layout. Required spacing and protection still need professional review."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Follow the cord to its destination"
+      },
+      {
+        "type": "p",
+        "text": "Picture the route between a lamp and the proposed outlet. Would it cross the opening to the dining room? Would the sofa press against the plug? Can someone reach it without moving a heavy piece?"
+      },
+      {
+        "type": "p",
+        "text": [
+          "The Electrical Safety Foundation's ",
+          {
+            "type": "link",
+            "text": "extension cord guidance",
+            "href": "https://www.esfi.org/reaching-to-safety-use-extension-cords-properly"
+          },
+          " explains why an extension cord should be temporary. If the long-term plan relies on a cord crossing a path or disappearing under a rug, flag that location for the electrician. It is easier to discuss another location on paper than to discover the conflict on moving day."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "For a floating desk, ask whether a floor location is practical for the construction below. A finished room downstairs and an unfinished basement can lead to very different installation options. Ask about access and finish repairs before choosing."
+      },
+      {
+        "type": "h2",
+        "text": "Plan for one furniture change"
+      },
+      {
+        "type": "p",
+        "text": "A nursery becomes an office. A guest bed turns ninety degrees. A family replaces two chairs with a wider sofa. Pick the most likely alternative and see whether the room would still work. You may find one flexible location that serves both layouts."
+      },
+      {
+        "type": "p",
+        "text": "Built-ins deserve their own drawing. The cabinetmaker can show where shelves, drawers and backs land. Ask the trades to coordinate access before the cabinetry is made. A convenient outlet hidden behind a drawer is still hidden."
+      },
+      {
+        "type": "h2",
+        "text": "Make the walk-through specific"
+      },
+      {
+        "type": "p",
+        "text": [
+          "Bring the furnished plan to the site and point out where each device will sit. If an older room also has damaged outlets or other ",
+          {
+            "type": "link",
+            "text": "electrical concerns",
+            "href": "/blog/the-most-common-electrical-hazards-found-in-missouri-homes"
+          },
+          ", put those on a separate list so the estimate distinguishes repair work from convenience upgrades."
+        ]
+      },
+      {
+        "type": "p",
+        "text": [
+          "For a home in the ",
+          {
+            "type": "link",
+            "text": "St. Louis area",
+            "href": "/service-area"
+          },
+          ", ",
+          {
+            "type": "link",
+            "text": "contact Show Me Electrical",
+            "href": "/contact"
+          },
+          " with the room dimensions and a photo of the wall. Mention whether the drywall is open and when furniture or cabinets are due. Those two dates can shape the simplest way to get power where you'll use it."
+        ]
+      }
+    ],
+    "compass": {
+      "release_hash": "sha256:becc0a53697c1098569c98f3be9272e19735b0dd66ef0032d20b85cb93572e41",
+      "draft_id": "58370b34-da12-51cc-b44b-eb54cc2c38bc",
+      "draft_version": 1,
+      "keyword_id": "3db31cc5-d47c-4e6a-a3cb-743f97f9fea3"
+    }
+  },
+  {
+    "slug": "retail-checkout-counter-electrical-plan",
+    "path": "/blog/retail-checkout-counter-electrical-plan",
+    "title": "Moving the Checkout Counter? Follow a Sale First",
+    "seo": {
+      "title": "Moving a Retail Checkout Counter in St. Louis",
+      "description": "Map registers, card readers, power, data and downtime before your St. Louis store moves its checkout counter."
+    },
+    "publishedAt": "2026-12-09",
+    "excerpt": "Map registers, card readers, power, data and downtime before your St. Louis store moves its checkout counter.",
+    "tldr": "Walk a purchase, a return and a closing shift through the proposed counter. Each one uses different equipment, and some of it has to stay available during the move.",
+    "heroImage": {
+      "src": "/blog/images/retail-checkout-counter-electrical-plan-766fc2b4572d.webp",
+      "alt": "Checkout counter at the end of a stocked retail aisle",
+      "width": 1536,
+      "height": 2048,
+      "illustrative": false
+    },
+    "body": [
+      {
+        "type": "p",
+        "text": "A store owner moved the register on the floor plan and gained space for two displays. On paper, the move was finished. Then came the question that can stop an entire Saturday shift. Where does the receipt printer plug in?"
+      },
+      {
+        "type": "p",
+        "text": "Picture the new location with an employee on one side and a customer on the other. The easy part is spotting the screen. The equipment beneath the counter, the cables inside it and the jobs that happen only once a day usually take more thought."
+      },
+      {
+        "type": "h2",
+        "text": "Sell one item, then take it back"
+      },
+      {
+        "type": "p",
+        "text": "Have a cashier describe an ordinary sale. They scan a barcode, look up a price, turn a reader toward the customer and print a receipt. Place each device on a copy of the cabinet drawing. Note which items move and which are bolted down. Include the label maker and the spare battery charger if they live here."
+      },
+      {
+        "type": "p",
+        "text": "Now run a return. Does the same employee walk to another terminal? Where do they print a shipping label? Who needs the phone? A return often exposes the one device shared between two stations. Moving it to the wrong side can add a trip around the counter every time a customer needs help."
+      },
+      {
+        "type": "h2",
+        "text": "Give each connection an owner"
+      },
+      {
+        "type": "p",
+        "text": [
+          "Ask the register vendor for model numbers and connection requirements. Send those details to the ",
+          {
+            "type": "link",
+            "text": "commercial electrical team",
+            "href": "/services/commercial"
+          },
+          " and whoever supports the network. A piece of equipment may need a power connection, a data connection and a vendor visit to bring it back online. Put all three on the schedule."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "If the counter is custom, have the cabinetmaker identify access panels and drawer travel on the same drawing. Ask who provides openings for cables and who checks that the plugs remain accessible after installation."
+      },
+      {
+        "type": "p",
+        "text": [
+          "The U.S. Access Board publishes ",
+          {
+            "type": "link",
+            "text": "guidance on sales and service counters",
+            "href": "https://www.access-board.gov/ada/chapter/ch09/"
+          },
+          ". Ask the project designer which requirements apply to your layout. Include the position of the payment device in that discussion while it can still move."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Work backward from the first transaction"
+      },
+      {
+        "type": "p",
+        "text": "Choose the first day the new station must work. Reserve time before opening to run a test transaction, print a receipt and process a return with the register vendor. If there is a problem, which station can staff use while it is resolved?"
+      },
+      {
+        "type": "p",
+        "text": [
+          "An operating store may want one counter left in place until the new one passes that test. A vacant space gives you other options. When comparing ",
+          {
+            "type": "link",
+            "text": "electrical services",
+            "href": "/services"
+          },
+          ", separate the permanent installation from any temporary arrangement and after-hours work."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Leave room for the closing shift"
+      },
+      {
+        "type": "p",
+        "text": "Finish by asking the manager where the handheld scanners charge overnight and where the closing paperwork gets printed. Those details can turn a stack of adapters on the work surface into an organized station."
+      },
+      {
+        "type": "p",
+        "text": [
+          "For help planning a checkout change in the ",
+          {
+            "type": "link",
+            "text": "St. Louis metro",
+            "href": "/service-area"
+          },
+          ", ",
+          {
+            "type": "link",
+            "text": "send Show Me Electrical",
+            "href": "/contact"
+          },
+          " the counter drawing and equipment list. Add the day and hour you need to ring up the first customer."
+        ]
+      }
+    ],
+    "compass": {
+      "release_hash": "sha256:1d5e5da68686fc7fcb58aa74adc66343e6add918198bdaabcbf6b71cc6e41b1b",
+      "draft_id": "44999b65-88b7-5838-8511-a4720b4a94f2",
+      "draft_version": 1,
+      "keyword_id": "70784e12-533b-5f69-bbf6-4a227432537a"
+    }
+  },
+  {
+    "slug": "covered-porch-fan-seating-layout",
+    "path": "/blog/covered-porch-fan-seating-layout",
+    "title": "Where Should a Ceiling Fan Go on a Long Covered Porch?",
+    "seo": {
+      "title": "Planning a Ceiling Fan for a Covered Porch",
+      "description": "Compare porch seating, exposure, clearances and controls with a St. Louis electrician before you order an outdoor ceiling fan."
+    },
+    "publishedAt": "2026-12-11",
+    "excerpt": "Compare porch seating, exposure, clearances and controls with a St. Louis electrician before you order an outdoor ceiling fan.",
+    "tldr": "Start with the seats people use, the exposure to weather and the space around the blades. Have an electrician confirm the location and the fan's suitability before you buy.",
+    "heroImage": {
+      "src": "/blog/images/covered-porch-fan-seating-layout-ffbabc70c2fa.webp",
+      "alt": "Dark ceiling fan beneath exposed wood porch framing",
+      "width": 1536,
+      "height": 2048,
+      "illustrative": false
+    },
+    "body": [
+      {
+        "type": "p",
+        "text": "The center of a long covered porch might be the spot where everyone walks between the grill and the back door. Put a fan there and the people sitting at the far end may wonder whether it's on."
+      },
+      {
+        "type": "p",
+        "text": "For a porch with a dining table near the kitchen and chairs at the other end, the useful question is where people settle in. That answer matters more than the midpoint you get by measuring the roof."
+      },
+      {
+        "type": "h2",
+        "text": "Take a seat on a warm afternoon"
+      },
+      {
+        "type": "p",
+        "text": "Draw the porch as you actually use it. Include the space a chair occupies when someone pulls it away from the table. Mark the place the dog likes to lie down and the spot where a guest naturally stops to talk. Which seats feel still? Which already get a cross breeze?"
+      },
+      {
+        "type": "p",
+        "text": [
+          "Air movement is what a fan offers the people beneath it. The Department of Energy's ",
+          {
+            "type": "link",
+            "text": "ceiling fan information",
+            "href": "https://www.energy.gov/cmei/buildings/ceiling-fans"
+          },
+          " is a useful reference when comparing products. For a particular porch, ask about the area each model is designed to serve and how the shape of your ceiling affects the choice."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "A single seating group may call for one fan centered over it. Two distinct groups might benefit from separate fans with individual controls. Ask for both options if you regularly use the porch in different ways."
+      },
+      {
+        "type": "h2",
+        "text": "Check what reaches the ceiling"
+      },
+      {
+        "type": "p",
+        "text": "A roof overhead does not tell the entire weather story. Rain can come in from the side. An upper deck can let water through. A screened wall behaves differently from a glass enclosure."
+      },
+      {
+        "type": "p",
+        "text": [
+          "Tell the ",
+          {
+            "type": "link",
+            "text": "residential electrician",
+            "href": "/services/residential"
+          },
+          " which sides are open and where water reaches during a storm. Bring the exact model number and its installation instructions. Ask the electrician to verify the manufacturer's exposure rating, mounting requirements and suitability for the site. A product photo showing a porch is a poor substitute for that information."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Look for moving parts nearby"
+      },
+      {
+        "type": "p",
+        "text": "A sloped ceiling, beam, hanging light or open door can limit where a fan belongs. Retractable screens and awnings are easy to miss during an estimate because they may be rolled up that day. Include a picture of them in use."
+      },
+      {
+        "type": "p",
+        "text": "Have the electrician check support and clearances at the actual location. If you are also adding porch lighting, explain where you read or eat after dark. The fan and lighting should be considered together so a moving blade doesn't interrupt the light on the table."
+      },
+      {
+        "type": "h2",
+        "text": "Decide who reaches the controls"
+      },
+      {
+        "type": "p",
+        "text": "Think about coming outside with a tray of food. Where would you expect the switch to be? If someone is sitting with a book, can they change the speed without changing the light for everyone else?"
+      },
+      {
+        "type": "p",
+        "text": [
+          "Write down those preferences and ask which controls work with the proposed model. Include any existing ",
+          {
+            "type": "link",
+            "text": "electrical issues around the house",
+            "href": "/blog/the-most-common-electrical-hazards-found-in-missouri-homes"
+          },
+          " as separate questions for the visit."
+        ]
+      },
+      {
+        "type": "p",
+        "text": [
+          "When you ",
+          {
+            "type": "link",
+            "text": "request a quote",
+            "href": "/contact"
+          },
+          " from Show Me Electrical, send a wide porch photo, the seating sketch and the address so we can confirm ",
+          {
+            "type": "link",
+            "text": "service coverage",
+            "href": "/service-area"
+          },
+          ". Leave the fan in the shopping cart until you know it fits the porch."
+        ]
+      }
+    ],
+    "compass": {
+      "release_hash": "sha256:b75221f970d93bb68095f52d9b172071099b199a5da1e2905904b189b4e98f35",
+      "draft_id": "201945c7-dc65-59dd-aa48-ae933a9ba980",
+      "draft_version": 1,
+      "keyword_id": "2265224a-3c42-4381-a3dc-f88df67a592f"
+    }
+  },
+  {
+    "slug": "warehouse-lighting-after-rack-layout-change",
+    "path": "/blog/warehouse-lighting-after-rack-layout-change",
+    "title": "The Aisles Moved. Did the Warehouse Lights Move With Them?",
+    "seo": {
+      "title": "Warehouse Lighting After a Rack Change",
+      "description": "Use a rack layout and a shift walk to identify warehouse lighting problems after a St. Louis facility changes its storage plan."
+    },
+    "publishedAt": "2026-12-14",
+    "excerpt": "Use a rack layout and a shift walk to identify warehouse lighting problems after a St. Louis facility changes its storage plan.",
+    "tldr": "A row of lights can end up directly above new storage racks. Compare the ceiling plan with the current aisles and check how workers see labels, intersections and staging areas.",
+    "heroImage": {
+      "src": "/blog/images/warehouse-lighting-after-rack-layout-change-b523cbba49d2.webp",
+      "alt": "High ceiling lights above industrial equipment and a lifting frame",
+      "width": 1536,
+      "height": 2048,
+      "illustrative": false
+    },
+    "body": [
+      {
+        "type": "p",
+        "text": "The purchase order says every fixture was replaced last year. The picking team says the bottom shelf has been hard to read since October. Both statements can be accurate."
+      },
+      {
+        "type": "p",
+        "text": "A warehouse changes at floor level much faster than it changes overhead. A new rack run, taller storage or a wider staging area can put a full row of fixtures above merchandise instead of an aisle. Ordering brighter replacements for the same locations may leave the shadow in the same place."
+      },
+      {
+        "type": "h2",
+        "text": "Put two plans on top of each other"
+      },
+      {
+        "type": "p",
+        "text": "Find the latest rack plan and the lighting layout. Check the revision dates before you compare them. A drawing marked final can predate the last expansion. Ask the floor supervisor to mark recent changes, including temporary storage that has become permanent."
+      },
+      {
+        "type": "p",
+        "text": "Trace one common pick from the receiving area through storage to packing. Where does a worker turn to read a bin label? Where does a forklift operator need to see an intersection? Where is the scanner screen difficult to read? Use existing staff observations and follow facility access rules throughout the review."
+      },
+      {
+        "type": "p",
+        "text": [
+          "A conversation with an ",
+          {
+            "type": "link",
+            "text": "industrial electrician",
+            "href": "/services/industrial"
+          },
+          " gets more productive when each problem points to a location and a task. “West aisle, lower two levels, second shift” is something a team can investigate."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Check the face of the rack"
+      },
+      {
+        "type": "p",
+        "text": "An aisle floor can look bright while labels on the vertical rack face are in shadow. Ask the lighting professional to evaluate the surfaces people actually use. Include the top and bottom storage positions, the workbench and the point where a worker reads paperwork."
+      },
+      {
+        "type": "p",
+        "text": [
+          "The Department of Energy's ",
+          {
+            "type": "link",
+            "text": "material on high-performance lighting",
+            "href": "https://betterbuildingssolutioncenter.energy.gov/sites/default/files/2016-Looking-Inside-for-Better-Lighting-Solutions-High-Impact-Technologies-TUES.pdf#page=35"
+          },
+          " provides useful background for discussing fixtures and controls. For your building, request an evaluation based on the current rack height, aisle width and working conditions. A fixture count alone cannot describe the result."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Compare a full aisle with an empty one"
+      },
+      {
+        "type": "p",
+        "text": "A layout tested while the building is empty can look different after dark cartons fill the upper shelves. Record whether the racks are normally full and when stock levels peak. Note daylight from dock doors or skylights and the time of each observation."
+      },
+      {
+        "type": "p",
+        "text": "If the problem appears only when someone enters from the far end, include the lighting controls in the review. Explain where people enter, how long they work in one position and which paths see little traffic."
+      },
+      {
+        "type": "h2",
+        "text": "Decide what to test first"
+      },
+      {
+        "type": "p",
+        "text": [
+          "Ask whether one representative aisle can be evaluated before committing to a larger change. Agree on the tasks to repeat and which shifts will comment. If a separate packing area needs ",
+          {
+            "type": "link",
+            "text": "commercial lighting work",
+            "href": "/services/commercial"
+          },
+          ", give it its own acceptance criteria. A successful aisle test says little about glare on a packing screen."
+        ]
+      },
+      {
+        "type": "p",
+        "text": [
+          "Coordinate access with operations, including when equipment can be moved and who can authorize a work zone. For a facility in the ",
+          {
+            "type": "link",
+            "text": "St. Louis region",
+            "href": "/service-area"
+          },
+          ", ",
+          {
+            "type": "link",
+            "text": "share your marked plan with Show Me Electrical",
+            "href": "/contact"
+          },
+          ". Bring the date of the next rack change, too. It may influence where the next lights belong."
+        ]
+      }
+    ],
+    "compass": {
+      "release_hash": "sha256:55d1caf77c6837a18e75317309b59bffacdeea110d118748e402ad303831d266",
+      "draft_id": "f9c16aeb-22f0-5933-837b-ac7404e96cf7",
+      "draft_version": 1,
+      "keyword_id": "c75c9f73-1dee-419c-8602-48b2d78c6faf"
+    }
+  },
+  {
+    "slug": "front-porch-light-glare-at-night",
+    "path": "/blog/front-porch-light-glare-at-night",
+    "title": "Why a Bright Porch Light Can Make the Steps Hard to See",
+    "seo": {
+      "title": "Front Porch Lighting and Glare in St. Louis",
+      "description": "Assess porch glare, dark steps and reflections before replacing exterior lighting during a St. Louis home remodel."
+    },
+    "publishedAt": "2026-12-16",
+    "excerpt": "Assess porch glare, dark steps and reflections before replacing exterior lighting during a St. Louis home remodel.",
+    "tldr": "Check the entry from the sidewalk, the steps and inside the door after dark. The direction of the light and the shade around it can matter as much as brightness.",
+    "heroImage": {
+      "src": "/blog/images/front-porch-light-glare-at-night-a1b2089075d9.webp",
+      "alt": "A front entrance with wall lights on either side of the door",
+      "width": 2048,
+      "height": 1360,
+      "illustrative": false
+    },
+    "body": [
+      {
+        "type": "p",
+        "text": "From the street, the new porch lights are the brightest things on the block. From the bottom step, you can see two glowing bulbs and almost none of the edge of the landing."
+      },
+      {
+        "type": "p",
+        "text": "It is tempting to buy a brighter bulb for that dark patch. First, look at where the light travels. A fixture that sends much of its light toward your eyes can be uncomfortable to face while leaving the surface below it poorly lit."
+      },
+      {
+        "type": "h2",
+        "text": "Look at the approach in both directions"
+      },
+      {
+        "type": "p",
+        "text": "Choose a dry evening when you can observe the entrance safely. Start where visitors usually park. Can they see the house number and the beginning of the walk? From a familiar, secure position, look for a sudden change between a bright patch and a dark one. If the route feels unsafe, leave it for a professional assessment."
+      },
+      {
+        "type": "p",
+        "text": "Now look outward through the door. A clear storm door or sidelight may reflect a bright bulb straight back at you. Someone ringing the bell may be harder to recognize than the porch column beside them."
+      },
+      {
+        "type": "p",
+        "text": "Take a photograph from each location and note what your eyes saw. A phone camera may automatically brighten a dark area, so include a sentence describing the problem even if the photograph looks fine."
+      },
+      {
+        "type": "h2",
+        "text": "Find the surface you want to light"
+      },
+      {
+        "type": "p",
+        "text": "A decorative lantern can be the right scale for a tall entry and still do little for a change in elevation several feet away. Make a short list of targets. The lock, a delivery shelf, the edge of the landing and a house number each occupy a different plane."
+      },
+      {
+        "type": "p",
+        "text": [
+          {
+            "type": "link",
+            "text": "DarkSky and the Illuminating Engineering Society's outdoor lighting principles",
+            "href": "https://darksky.org/resources/guides-and-how-tos/lighting-principles/"
+          },
+          " give homeowners a useful starting point for discussing direction, intensity and timing. Explain which surface needs light and where you would prefer to keep it out, including neighboring windows."
+        ]
+      },
+      {
+        "type": "p",
+        "text": [
+          "During a ",
+          {
+            "type": "link",
+            "text": "residential remodeling consultation",
+            "href": "/services/residential"
+          },
+          ", ask whether a shielded fixture, a different location or a separate source for the walk would address the specific gap. The answer may preserve the lantern you already like."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Consider the person arriving late"
+      },
+      {
+        "type": "p",
+        "text": "When does the first person leave for work? Which door do the kids use after practice? A schedule that suits the front steps at dinner may leave the side door dark at breakfast."
+      },
+      {
+        "type": "p",
+        "text": "Describe how you want the entry to behave when no one is home and when someone is sitting on the porch. If a camera is part of the setup, check the nighttime picture. A light close to the lens can change how faces appear."
+      },
+      {
+        "type": "h2",
+        "text": "Bring a daytime photo too"
+      },
+      {
+        "type": "p",
+        "text": [
+          "The daytime view reveals the trim, wall material and available mounting space. Show the electrician the door swing and the distance to the first step. If a fixture has stopped working or shows damage, treat that as a ",
+          {
+            "type": "link",
+            "text": "repair concern",
+            "href": "/blog/top-signs-you-need-to-call-an-electrician-immediately"
+          },
+          " and leave the fixture alone."
+        ]
+      },
+      {
+        "type": "p",
+        "text": [
+          {
+            "type": "link",
+            "text": "Show Me Electrical",
+            "href": "/about"
+          },
+          " works with St. Louis homeowners on lighting changes. ",
+          {
+            "type": "link",
+            "text": "Send the daytime and evening views",
+            "href": "/contact"
+          },
+          " with a note about the one spot you'd most like to see better."
+        ]
+      }
+    ],
+    "compass": {
+      "release_hash": "sha256:4b23192cbce8e7c2bae577976cdde3a3c81dd48cbfe2f35c8213b5768464518c",
+      "draft_id": "96975116-266c-51a3-83fb-006a26c676c2",
+      "draft_version": 1,
+      "keyword_id": "2c0058b6-1ecc-56e0-aec5-43a26e0c5020"
+    }
+  },
+  {
+    "slug": "restaurant-equipment-electrical-bid",
+    "path": "/blog/restaurant-equipment-electrical-bid",
+    "title": "What a Restaurant Equipment List Leaves Out of the Electrical Bid",
+    "seo": {
+      "title": "Restaurant Electrical Bid Checklist for St. Louis",
+      "description": "Prepare equipment specifications, accessory lists and trade responsibilities for a St. Louis restaurant electrical estimate."
+    },
+    "publishedAt": "2026-12-18",
+    "excerpt": "Prepare equipment specifications, accessory lists and trade responsibilities for a St. Louis restaurant electrical estimate.",
+    "tldr": "A model number, exact configuration and final location help an electrician price the connection. Include accessory equipment, delivery dates and the person responsible for startup.",
+    "heroImage": {
+      "src": "/blog/images/restaurant-equipment-electrical-bid-11df94a356e1.webp",
+      "alt": "Open commercial interior with exposed ceiling and overhead lighting",
+      "width": 1536,
+      "height": 2048,
+      "illustrative": false
+    },
+    "body": [
+      {
+        "type": "p",
+        "text": "“Two ovens, one refrigerator, one dishwasher” is a useful start for a kitchen budget. It leaves an electrician guessing about almost every connection in the room."
+      },
+      {
+        "type": "p",
+        "text": "A restaurant equipment catalog often shows one photograph beside several configurations. The model shipping to your St. Louis restaurant may differ from the one the chef tried in a showroom. When a supplier offers a substitute to protect opening day, the differences can reach all the way back to the building's electrical service."
+      },
+      {
+        "type": "h2",
+        "text": "Start with the purchase order"
+      },
+      {
+        "type": "p",
+        "text": "Give each piece a short name that matches the kitchen plan. Oven A is easier to locate than “the one on the left” when three people are looking at the plan from different directions. Attach the manufacturer's current specification sheet and mark the exact option ordered."
+      },
+      {
+        "type": "p",
+        "text": "Have the supplier identify any factory-installed accessories and separate components. A heated holding cabinet might arrive on the same truck as a cooking line yet need its own review. A drink station may involve equipment above and below the counter."
+      },
+      {
+        "type": "p",
+        "text": [
+          {
+            "type": "link",
+            "text": "ENERGY STAR's commercial food service directory",
+            "href": "https://www.energystar.gov/products/commercial_food_service_equipment"
+          },
+          " can help you compare equipment categories during purchasing. For the electrical estimate, send the ",
+          {
+            "type": "link",
+            "text": "commercial electrician",
+            "href": "/services/commercial"
+          },
+          " the manufacturer's requirements for the final selection."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Write down what stays"
+      },
+      {
+        "type": "p",
+        "text": "In a second-generation restaurant, existing equipment can be more complicated than the new purchases. Which items belong to the landlord? Which ones will move across the room? Is a former prep space becoming a pickup counter with warming equipment?"
+      },
+      {
+        "type": "p",
+        "text": "Label each item as staying, moving, leaving or arriving. Add the intended location of mobile equipment when it is in service. A cart drawn out of the way for cleaning may operate several feet from that position."
+      },
+      {
+        "type": "p",
+        "text": "Ask the electrical contractor to evaluate existing connections and available capacity. Similar-looking appliances can have different requirements. Avoid assuming that the last tenant's setup will work for the next menu."
+      },
+      {
+        "type": "h2",
+        "text": "Look through the service window"
+      },
+      {
+        "type": "p",
+        "text": "The kitchen plan may stop at the pass. Your opening budget still has to cover the dining room, host stand, pickup shelves and payment stations. Include the small items that appear late in a project, such as online order printers and charging stations."
+      },
+      {
+        "type": "p",
+        "text": [
+          "Mark which work belongs to a separate ",
+          {
+            "type": "link",
+            "text": "service contractor",
+            "href": "/services"
+          },
+          " or technology vendor. Ask who supplies the equipment, who makes the final connection and who tests operation under the manufacturer's startup requirements."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Give substitutions a deadline"
+      },
+      {
+        "type": "p",
+        "text": "Agree that the supplier will send any proposed replacement to the design and electrical teams before the purchase changes. Include the old and new specifications on the same message. Ask for any effects on installation, cost or inspection timing in writing."
+      },
+      {
+        "type": "p",
+        "text": "Work backward from the first staff training shift. A delivery date, a connection date and a date when a cook can actually use the equipment are three different commitments."
+      },
+      {
+        "type": "p",
+        "text": [
+          "For a restaurant in our ",
+          {
+            "type": "link",
+            "text": "service area",
+            "href": "/service-area"
+          },
+          ", ",
+          {
+            "type": "link",
+            "text": "request an estimate from Show Me Electrical",
+            "href": "/contact"
+          },
+          " with the kitchen plan and marked equipment sheets. If selections are still open, list the alternatives. An estimate can explain its assumptions much more clearly when everyone knows which choices remain."
+        ]
+      }
+    ],
+    "compass": {
+      "release_hash": "sha256:9942fbaec35892d8d0d18a446a880cea3babd2e8f4f514bf0af9140e5cbd1445",
+      "draft_id": "a05b3779-0cb3-5ac6-ab65-f4df1a3e5272",
+      "draft_version": 1,
+      "keyword_id": "8dfcad2e-7de0-4e5a-8bd3-87ff7590dd3b"
+    }
+  },
+  {
+    "slug": "lights-turn-off-while-sitting-still",
+    "path": "/blog/lights-turn-off-while-sitting-still",
+    "title": "Why Do My Lights Turn Off While I’m Still in the Room?",
+    "seo": {
+      "title": "Lighting Controls That Miss a Seated Person",
+      "description": "Gather the right observations for a St. Louis electrician when a lighting sensor misses a quiet room or switches off during a movie."
+    },
+    "publishedAt": "2026-12-21",
+    "excerpt": "Gather the right observations for a St. Louis electrician when a lighting sensor misses a quiet room or switches off during a movie.",
+    "tldr": "Record where you sit, how long the lights stay on and what brings them back. That pattern helps distinguish a control setting from a problem that needs electrical diagnosis.",
+    "heroImage": {
+      "src": "/blog/images/lights-turn-off-while-sitting-still-2cbc11d98b9d.webp",
+      "alt": "Recessed lights around a dark inset ceiling",
+      "width": 2048,
+      "height": 1536,
+      "illustrative": false
+    },
+    "body": [
+      {
+        "type": "p",
+        "text": "The lights stay on while you carry laundry through the family room. Settle in with a book, and a few pages later you're sitting in the dark. Wave an arm and the light comes back. At least you know which page to mark."
+      },
+      {
+        "type": "p",
+        "text": "A room that works for someone walking through it may behave quite differently for someone sitting still. When you call about the problem, a few ordinary observations are more useful than a guess at which device to replace."
+      },
+      {
+        "type": "h2",
+        "text": "Notice the timing"
+      },
+      {
+        "type": "p",
+        "text": "Did the room go dark at the same time on the clock yesterday? Or did it happen about the same number of minutes after someone sat down? The first pattern might suggest a schedule. The second gives the electrician a reason to ask about a sensor or timer."
+      },
+      {
+        "type": "p",
+        "text": "Write down which lights changed. A table lamp that stayed on while the recessed lights went out is a useful detail. Include whether someone used a wall control, an app or a voice command before the change."
+      },
+      {
+        "type": "p",
+        "text": [
+          "Stick to normal use. If there is heat, a burning smell, sparking or other ",
+          {
+            "type": "link",
+            "text": "electrical warning signs",
+            "href": "/blog/top-signs-you-need-to-call-an-electrician-immediately"
+          },
+          ", stop using the affected equipment and get professional help. You do not need to reproduce a problem to report it."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Draw a line from the chair"
+      },
+      {
+        "type": "p",
+        "text": "On a simple sketch, mark the chair, the door and the visible location of the control. Add bookcases, tall plants, open doors and any recent furniture change. A new shelf between a seat and a sensor can be a clue, depending on how that device detects activity."
+      },
+      {
+        "type": "p",
+        "text": [
+          "Ask your ",
+          {
+            "type": "link",
+            "text": "residential electrician",
+            "href": "/services/residential"
+          },
+          " how the control senses the room and whether its location suits the way you use it. The Department of Energy's ",
+          {
+            "type": "link",
+            "text": "guide to wireless lighting sensors",
+            "href": "https://betterbuildingssolutioncenter.energy.gov/sites/default/files/attachments/Wireless-Sensors-Guidance.pdf#page=1"
+          },
+          " offers background on occupancy controls. A product manual for your exact model is helpful, too, if you already have it."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Decide what should happen instead"
+      },
+      {
+        "type": "p",
+        "text": "Think through two ordinary evenings. On one, the kids cross the room to reach the yard. On another, someone watches a movie for two hours. Should the main lights come on every time someone enters? Should a reading light stay on until a person switches it off?"
+      },
+      {
+        "type": "p",
+        "text": "A useful request might be “Keep the path light automatic, but let me choose when the reading lights go off.” That preference helps the electrician compare existing settings with a different arrangement of controls."
+      },
+      {
+        "type": "h2",
+        "text": "Ask for a demonstration from your seat"
+      },
+      {
+        "type": "p",
+        "text": "If the solution involves a change, have the installer show you how the normal mode works and what happens after a manual override. Ask where the settings are documented and who in the household has access. Give the person who reads in the room a turn with the controls."
+      },
+      {
+        "type": "p",
+        "text": [
+          "For a St. Louis home, ",
+          {
+            "type": "link",
+            "text": "tell Show Me Electrical",
+            "href": "/contact"
+          },
+          " when the problem started and what changed around that time. Include the address for a ",
+          {
+            "type": "link",
+            "text": "service area check",
+            "href": "/service-area"
+          },
+          " and a picture of the room from the chair. The view from the doorway may miss the entire story."
+        ]
+      }
+    ],
+    "compass": {
+      "release_hash": "sha256:962fc56a2e84b894508d00bd6c893d8fa75433430770703313d7e80735d410bd",
+      "draft_id": "3382cb3d-ed49-54c6-be14-c8b29fc7fc9f",
+      "draft_version": 1,
+      "keyword_id": "a9d182eb-276a-5b40-a1a2-fe5dfb2a3fb0"
+    }
+  },
+  {
+    "slug": "industrial-control-panel-drawings-handoff",
+    "path": "/blog/industrial-control-panel-drawings-handoff",
+    "title": "Which Control Panel Drawing Is the Current One?",
+    "seo": {
+      "title": "Industrial Control Panel Documentation in St. Louis",
+      "description": "Organize control panel records before industrial electrical work in St. Louis. Compare revisions, machine names and the drawings you need at handoff."
+    },
+    "publishedAt": "2026-12-23",
+    "excerpt": "Organize control panel records before industrial electrical work in St. Louis. Compare revisions, machine names and the drawings you need at handoff.",
+    "tldr": "Collect the latest drawing set, change records and equipment identifiers before a control panel project. Ask the qualified team to verify discrepancies and define the records it will return.",
+    "heroImage": {
+      "src": "/blog/images/industrial-control-panel-drawings-handoff-f9237df355ec.webp",
+      "alt": "Gray industrial electrical cabinets with controls and indicators",
+      "width": 1536,
+      "height": 2048,
+      "illustrative": false
+    },
+    "body": [
+      {
+        "type": "p",
+        "text": "The maintenance office has a drawing marked “final.” The equipment supplier has a later revision marked “for review.” A retired supervisor's notes mention a change that appears on neither sheet. Which one should the next contractor quote?"
+      },
+      {
+        "type": "p",
+        "text": "In a plant that has grown one line at a time, the answer can depend on the machine, the date and the last project to touch it. Sorting the paperwork before the next control panel job can expose a gap while there is still time to investigate it."
+      },
+      {
+        "type": "h2",
+        "text": "Start with the name people use on the floor"
+      },
+      {
+        "type": "p",
+        "text": "A production manager might call a machine Line Two. The supplier may know it by a serial number. The maintenance system might use a plant asset number that survived a move from another building."
+      },
+      {
+        "type": "p",
+        "text": "Put all three names beside each other. Add the building, area and the person who can confirm the equipment identity. Use existing records and authorized staff. Gathering a project file does not require opening an enclosure or approaching electrical equipment."
+      },
+      {
+        "type": "p",
+        "text": [
+          "Ask your ",
+          {
+            "type": "link",
+            "text": "industrial electrical contractor",
+            "href": "/services/industrial"
+          },
+          " which records are useful for the work under consideration. A control change, a machine relocation and a distribution upgrade can involve different drawings even when the same machine appears on all three estimates."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Keep the revision history intact"
+      },
+      {
+        "type": "p",
+        "text": "Gather the drawing index, panel schedules, service reports and supplier change notices. Keep file names and revision blocks visible. A scan that cuts off the lower right corner can remove the very information that distinguishes two otherwise similar sheets."
+      },
+      {
+        "type": "p",
+        "text": "Look for a completion record tied to each change. A purchase order shows what someone intended to buy. A dated field record can help establish what was installed. If the two disagree, flag the difference and leave both in the file. Let qualified personnel determine the actual condition."
+      },
+      {
+        "type": "h2",
+        "text": "Price the unknowns openly"
+      },
+      {
+        "type": "p",
+        "text": "Ask for a separate description of the field verification needed before final pricing. Who will coordinate with the machine supplier? Is an outage required for the review? Will the contractor document only the affected portion or update a larger set?"
+      },
+      {
+        "type": "p",
+        "text": [
+          "For service and maintenance work, the facility and contractors need to coordinate their safety responsibilities. OSHA's ",
+          {
+            "type": "link",
+            "text": "control of hazardous energy overview",
+            "href": "https://www.osha.gov/control-hazardous-energy"
+          },
+          " explains why equipment-specific procedures and training matter. A drawing review is no substitute for the facility's safety program."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Define what comes back"
+      },
+      {
+        "type": "p",
+        "text": "Specify who receives the revised drawing, which file formats the plant can open and where the accepted version will live. Ask for a short list of unresolved items and the area each drawing covers. A revised sheet for one enclosure should not imply that the entire plant has been surveyed."
+      },
+      {
+        "type": "p",
+        "text": [
+          "Include ",
+          {
+            "type": "link",
+            "text": "other electrical work",
+            "href": "/services"
+          },
+          " scheduled in the same area so the teams can coordinate revisions. If the job is in our ",
+          {
+            "type": "link",
+            "text": "service area",
+            "href": "/service-area"
+          },
+          ", ",
+          {
+            "type": "link",
+            "text": "contact Show Me Electrical",
+            "href": "/contact"
+          },
+          " with the asset names and a description of the change. Arrange an appropriate way to share sensitive drawings before sending any files."
+        ]
+      }
+    ],
+    "compass": {
+      "release_hash": "sha256:89a9b876998d11ad30c4b7676ea52106a342b6f626d6fd6115864bc3eaf25ec2",
+      "draft_id": "88d853fd-9376-5089-9908-78f398e91c09",
+      "draft_version": 1,
+      "keyword_id": "cf5aabb0-8d38-562b-a828-a441e30a8946"
+    }
+  },
+  {
+    "slug": "chandelier-placement-before-drywall",
+    "path": "/blog/chandelier-placement-before-drywall",
+    "title": "Where Should a Chandelier Hang When the Table Moves?",
+    "seo": {
+      "title": "Chandelier Placement Before Drywall in St. Louis",
+      "description": "Choose a chandelier location for a flexible dining room or open floor plan before the electrical rough-in and drywall go in."
+    },
+    "publishedAt": "2026-12-25",
+    "excerpt": "Choose a chandelier location for a flexible dining room or open floor plan before the electrical rough-in and drywall go in.",
+    "tldr": "Mark the table in its everyday and extended positions. Then agree on a measurement from finished walls so the electrician can locate the fixture while the room is still empty.",
+    "heroImage": {
+      "src": "/blog/images/chandelier-placement-before-drywall-86cd5b208204.webp",
+      "alt": "Brass chandelier above a furnished sitting area",
+      "width": 2048,
+      "height": 1536,
+      "illustrative": false
+    },
+    "body": [
+      {
+        "type": "p",
+        "text": "On an ordinary Tuesday, the table seats four beside the window. On Christmas Day, two leaves go in and the table slides toward the living room. That is when someone looks up and notices the chandelier hanging over the end of the table."
+      },
+      {
+        "type": "p",
+        "text": "Which arrangement gets to decide where the chandelier goes? Before the ceiling is finished, you have a chance to make that choice deliberately."
+      },
+      {
+        "type": "h2",
+        "text": "Give the everyday arrangement a fair trial"
+      },
+      {
+        "type": "p",
+        "text": "Sketch the room with its finished walls, including a buffet, a built-in cabinet or the trim around a wide opening. Draw the tabletop and the space a guest takes up with a chair pulled back. Leave room for the person carrying a serving dish behind the chairs."
+      },
+      {
+        "type": "p",
+        "text": "Check whether the table will really sit in the middle of the room. A cabinet along one wall may shift it toward the opposite side. A walkway between the kitchen and the patio might move it again."
+      },
+      {
+        "type": "p",
+        "text": [
+          "If you can, lay out the table at its actual size with paper on a finished floor elsewhere. Place the chairs and walk the route. The change you make after that trial is worth getting back to the ",
+          {
+            "type": "link",
+            "text": "new construction electrical team",
+            "href": "/services/residential"
+          },
+          " before the location is set."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Find out which direction the table grows"
+      },
+      {
+        "type": "p",
+        "text": "Some tables split at the center. Others extend at one end. Measure yours both ways. If the center moves only because the table gets pushed toward the kitchen, see whether a different seating arrangement would let it stay put."
+      },
+      {
+        "type": "p",
+        "text": "Draw the outline of the proposed fixture over both table positions. A long linear light makes the direction of the table more obvious. A round fixture can feel more adaptable if you expect to turn the table. In an open space, look from the sofa as well. You may see the fixture framed by a doorway long before you see the table."
+      },
+      {
+        "type": "h2",
+        "text": "Decide what else will light the room"
+      },
+      {
+        "type": "p",
+        "text": "A chandelier can be the visual focus without doing all the work. A buffet may need its own light. Family members using the table for homework may prefer a different setting from the one you use at dinner."
+      },
+      {
+        "type": "p",
+        "text": [
+          "The Department of Energy explains brightness and color in its ",
+          {
+            "type": "link",
+            "text": "lighting guide",
+            "href": "https://www.energy.gov/sites/default/files/2021-08/ES-EE%20Lighting_080921_0.pdf#page=1"
+          },
+          ". Compare the proposed fixture's light output and shade material with the other lights in view. Ask the electrician to check support, control compatibility and the available hanging length using the manufacturer's information."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Leave a measurement someone can build from"
+      },
+      {
+        "type": "p",
+        "text": "Once you agree on a center, record the measurement from two identified finished surfaces. Give the builder and electrician the same marked drawing. Ask them to confirm how framing and ceiling details affect the location and when the decision becomes expensive to change."
+      },
+      {
+        "type": "p",
+        "text": "If you're still shopping, send the dimensions and weight range of the options under consideration. Include the planned ceiling treatment and an elevation if the ceiling slopes."
+      },
+      {
+        "type": "p",
+        "text": [
+          {
+            "type": "link",
+            "text": "Show Me Electrical",
+            "href": "/about"
+          },
+          " serves ",
+          {
+            "type": "link",
+            "text": "St. Louis and surrounding communities",
+            "href": "/service-area"
+          },
+          ". When you ",
+          {
+            "type": "link",
+            "text": "request a walkthrough",
+            "href": "/contact"
+          },
+          ", bring both table layouts. A picture of the room on an ordinary Tuesday is a useful reminder of what the light needs to do for most of the year."
+        ]
+      }
+    ],
+    "compass": {
+      "release_hash": "sha256:57f203ac949c721cf07455fc192561ccc8b5e4ec9a61e0ba4d2fb5ddccbb41f5",
+      "draft_id": "9e0a16b5-f326-5901-8cfd-d18f0965e93d",
+      "draft_version": 1,
+      "keyword_id": "8df44770-553a-5ab8-aa2f-4a0e648f5c79"
+    }
+  }
+] /* compass:end */;
