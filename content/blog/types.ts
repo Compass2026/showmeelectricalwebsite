@@ -52,6 +52,8 @@ export interface Article {
   excerpt: string;
   /** Optional lead image — only ever the client's own photography. */
   image?: Photo;
+  /** Optional index-only photo for an article without a lead image. */
+  cardImage?: Photo;
   /**
    * The approved summary, on Compass posts only (compass-blog.json
    * `tldr: true`). Rendered once, labelled, between the H1 and the hero.

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import SiteHeader from "@/components/site/SiteHeader";
@@ -64,41 +65,55 @@ export default function BlogIndexPage() {
 
         <Section id="posts" tone="light" headingId="posts-heading" heading={blog.labels.latest}>
           <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {articles.map((post, i) => (
-              <li key={post.slug} className="flex">
-                <Reveal delay={i * 0.08} className="flex w-full">
-                  <article className="flex w-full flex-col rounded-xl border border-primary-900/10 bg-white p-6 shadow-sm">
-                    {post.publishedAt && (
-                      <p className="text-xs font-semibold uppercase tracking-widest text-ink/55">
-                        <time dateTime={post.publishedAt}>
-                          {formatDate(post.publishedAt)}
-                        </time>
-                      </p>
-                    )}
-                    <h3 className="mt-3 text-xl font-bold leading-snug text-primary-900">
+            {articles.map((post, i) => {
+              const photo = post.heroImage ?? post.image ?? post.cardImage;
+              return (
+                <li key={post.slug} className="flex min-w-0">
+                  <Reveal delay={(i % 3) * 0.08} className="flex w-full">
+                    <article className="flex w-full">
                       <Link
                         href={post.path}
-                        className="-my-1 inline-block py-1 hover:text-accent-700"
+                        aria-labelledby={`post-${post.slug}`}
+                        className="group flex w-full flex-col overflow-hidden rounded-xl border border-primary-900/10 bg-white shadow-sm transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-700"
                       >
-                        {post.title}
+                        {photo && (
+                          <div className="relative aspect-video w-full overflow-hidden bg-surface">
+                            <Image
+                              src={photo.src}
+                              alt={photo.alt}
+                              fill
+                              sizes="(min-width: 1280px) 395px, (min-width: 1024px) calc(33.33vw - 32px), (min-width: 768px) calc(50vw - 36px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
+                              className="object-cover"
+                            />
+                          </div>
+                        )}
+                        <div className="flex flex-1 flex-col p-6">
+                          {post.publishedAt && (
+                            <p className="text-xs font-semibold uppercase tracking-widest text-ink/55">
+                              <time dateTime={post.publishedAt}>
+                                {formatDate(post.publishedAt)}
+                              </time>
+                            </p>
+                          )}
+                          <h3
+                            id={`post-${post.slug}`}
+                            className="mt-3 text-xl font-bold leading-snug text-primary-900 group-hover:text-accent-700"
+                          >
+                            {post.title}
+                          </h3>
+                          <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/75">
+                            {post.excerpt}
+                          </p>
+                          <span className="mt-5 text-sm font-bold text-accent-700 underline underline-offset-4">
+                            {blog.labels.readPost}
+                          </span>
+                        </div>
                       </Link>
-                    </h3>
-                    <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/75">
-                      {post.excerpt}
-                    </p>
-                    <p className="mt-5">
-                      <Link
-                        href={post.path}
-                        className="-my-1 inline-block py-1 text-sm font-bold text-accent-700 underline underline-offset-4"
-                        aria-label={`${blog.labels.readPrefix} ${post.title}`}
-                      >
-                        {blog.labels.readPost}
-                      </Link>
-                    </p>
-                  </article>
-                </Reveal>
-              </li>
-            ))}
+                    </article>
+                  </Reveal>
+                </li>
+              );
+            })}
           </ul>
         </Section>
 

@@ -15,7 +15,32 @@ import { mergeCompassPosts } from "@/content/blog/compass";
  * through ./compass-posts.ts (generated). The merge fails the build on a
  * duplicate slug or a Compass post outside /blog/<slug>.
  */
-export const articles: Article[] = mergeCompassPosts([rewiring, hazards, callImmediately], compassPosts).sort(
+// The migrated articles have no lead photos. Use our own photos on their cards.
+const migrated: Article[] = [
+  {
+    ...rewiring,
+    cardImage: {
+      src: "/photos/roughin-framing.webp",
+      alt: "Electrical wiring and boxes installed between exposed wall studs",
+    },
+  },
+  {
+    ...hazards,
+    cardImage: {
+      src: "/photos/commercial-panels.webp",
+      alt: "Electrical panels and conduit on a painted brick wall",
+    },
+  },
+  {
+    ...callImmediately,
+    cardImage: {
+      src: "/photos/finished-interior-lighting.webp",
+      alt: "Recessed lights illuminating a home interior during renovation",
+    },
+  },
+];
+
+export const articles: Article[] = mergeCompassPosts(migrated, compassPosts).sort(
   (a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? "")
 );
 
