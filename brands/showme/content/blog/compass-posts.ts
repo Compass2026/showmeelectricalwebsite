@@ -1381,5 +1381,290 @@ export const compassPosts: Article[] = /* compass:begin */ [
       "draft_version": 1,
       "keyword_id": "8df44770-553a-5ab8-aa2f-4a0e648f5c79"
     }
+  },
+  {
+    "slug": "planning-electrical-panel-upgrade-st-louis",
+    "path": "/blog/planning-electrical-panel-upgrade-st-louis",
+    "title": "Planning an Electrical Panel Upgrade in St. Louis: What to Check Before You Ask for a Quote",
+    "tldr": "Before you ask for a panel upgrade quote, list what your home runs now, what you plan to add and any trouble you have noticed, then photograph the panel without opening its cover. Those details let an electrician assess whether you need a full upgrade, a subpanel or a smaller repair.",
+    "seo": {
+      "title": "Electrical Panel Upgrade in St. Louis: Plan It First",
+      "description": "Thinking about an electrical panel upgrade in St. Louis? See what to list, photograph and ask before you request a quote, so you can compare proposals clearly."
+    },
+    "excerpt": "Thinking about an electrical panel upgrade in St. Louis? See what to list, photograph and ask before you request a quote, so you can compare proposals clearly.",
+    "publishedAt": "2026-12-28",
+    "heroImage": {
+      "src": "/blog/images/planning-electrical-panel-upgrade-st-louis-fa0edadb0471.webp",
+      "alt": "Show Me Electrical graphic, “What’s next for the panel?”",
+      "width": 1200,
+      "height": 900,
+      "illustrative": true
+    },
+    "relatedServices": [
+      "/services/residential/electrical-panel-upgrades",
+      "/services/residential"
+    ],
+    "body": [
+      {
+        "type": "h2",
+        "text": "What should you check before asking for a panel upgrade quote?"
+      },
+      {
+        "type": "p",
+        "text": "Start with three lists: what your home runs today, what you plan to add, and what has been acting up. Add a few photos of the panel and you have most of what an electrician will ask about in a first conversation."
+      },
+      {
+        "type": "p",
+        "text": "That preparation matters because \"I need a bigger panel\" can describe several different jobs. One homeowner is out of breaker spaces. Another has plenty of spaces but wants to add a large load. A third has a single circuit that trips and a panel that may be fine. Sorting out which one sounds like you makes the quote more useful."
+      },
+      {
+        "type": "h2",
+        "text": "List what the panel supports now"
+      },
+      {
+        "type": "p",
+        "text": [
+          "The panel is where power gets divided up for the house. The Consumer Product Safety Commission's ",
+          {
+            "type": "link",
+            "text": "guide to home electrical safety",
+            "href": "https://www.cpsc.gov/s3fs-public/518.pdf"
+          },
+          " explains that branch circuits provide electricity to receptacle outlets, lights and appliances throughout the home and are fed by the wires coming from the electrical panel."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Walk through the house and write down the big electric users. For each one, note whether it runs on electricity or gas:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Heating and cooling equipment",
+          "Water heater",
+          "Range, oven and cooktop",
+          "Clothes dryer",
+          "Well pump, sump pump or pool equipment",
+          "Workshop tools, a welder or a kiln",
+          "Hot tub or sauna"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "You do not need to do any math. An electrician can calculate the load. Your job is to make sure nothing gets left off the list, especially equipment in a garage, basement or outbuilding."
+      },
+      {
+        "type": "h2",
+        "text": "Write down what you plan to add"
+      },
+      {
+        "type": "p",
+        "text": "The best time to talk about a panel is before the next project, not halfway through it. Think a few years out and include the \"maybe\" items too:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "An EV charger",
+          "A kitchen or bath remodel, or an addition",
+          "A switch from gas to electric appliances",
+          "A standby generator",
+          "A finished basement or a detached garage"
+        ]
+      },
+      {
+        "type": "p",
+        "text": [
+          "EV charging is a good example of why the plan matters. According to the EPA's ",
+          {
+            "type": "link",
+            "text": "home EV charging guide",
+            "href": "https://www.epa.gov/greenvehicles/getting-started-home-ev-charging"
+          },
+          ", an electrician can determine if your existing electrical panel can handle an EV charger, or if you might need upgrades. The answer might be that the panel you have is enough."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Take photos, but leave the cover on"
+      },
+      {
+        "type": "p",
+        "text": "Clear photos can answer a lot of early questions. Take these from the front of the panel, with the hinged door open and the inner cover left in place:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "The whole panel, including the wall around it.",
+          "The breakers, close enough to read the numbers on the handles.",
+          "The label inside the door, with the manufacturer and amperage.",
+          "The circuit directory, even if half of it is blank or wrong.",
+          "The space in front of the panel, so the electrician can see how easy it is to reach.",
+          "The electric meter outside."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Do not remove the screws or the inner cover. Parts inside can stay energized even with the main breaker off. If the panel feels hot, smells burnt, buzzes or shows water or scorch marks, skip the photos, keep away from it and call an electrician."
+      },
+      {
+        "type": "h2",
+        "text": "Note the symptoms, not the diagnosis"
+      },
+      {
+        "type": "p",
+        "text": "Say what you have seen and let the electrician work out why. Useful notes sound like this: \"The kitchen breaker trips when the microwave and toaster run together,\" or \"The upstairs lights dip when the air conditioner starts.\""
+      },
+      {
+        "type": "p",
+        "text": [
+          "Those details help separate a panel problem from a circuit problem. A single overloaded circuit might call for a new dedicated circuit rather than a new panel. That kind of work falls under ",
+          {
+            "type": "link",
+            "text": "residential electrical repair and wiring",
+            "href": "/services/residential"
+          },
+          ". For symptoms you should not wait on, read our article on the ",
+          {
+            "type": "link",
+            "text": "signs you need to call an electrician",
+            "href": "/blog/top-signs-you-need-to-call-an-electrician-immediately"
+          },
+          "."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Age belongs in your notes too, if you know it. A home's electrical system ages and wears out the same as other parts of the home. When the panel was installed, and whether anyone has added circuits since, is helpful background. Age by itself does not settle the question, though."
+      },
+      {
+        "type": "h2",
+        "text": "Know the options you may hear about"
+      },
+      {
+        "type": "p",
+        "text": [
+          "An ",
+          {
+            "type": "link",
+            "text": "electrical panel upgrade",
+            "href": "/services/residential/electrical-panel-upgrades"
+          },
+          " is one possible answer. It helps to recognize the others when they come up:"
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          [
+            {
+              "type": "strong",
+              "text": "Repair:"
+            },
+            " a worn breaker or a poor connection is fixed and the panel stays."
+          ],
+          [
+            {
+              "type": "strong",
+              "text": "Dedicated circuit:"
+            },
+            " one demanding appliance gets its own circuit."
+          ],
+          [
+            {
+              "type": "strong",
+              "text": "Subpanel:"
+            },
+            " a second, smaller panel adds breaker spaces near a garage, basement or addition. It does not increase the power coming into the house."
+          ],
+          [
+            {
+              "type": "strong",
+              "text": "Panel replacement:"
+            },
+            " the panel is swapped for a new one, sometimes with the same capacity."
+          ],
+          [
+            {
+              "type": "strong",
+              "text": "Service upgrade:"
+            },
+            " the capacity coming into the home goes up, which can involve the utility, the meter and the wiring that feeds the panel."
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "People often use \"panel upgrade\" for the last two, so ask which one a proposal covers."
+      },
+      {
+        "type": "h2",
+        "text": "Questions to ask when you compare quotes"
+      },
+      {
+        "type": "p",
+        "text": "Two quotes can look far apart simply because they cover different work. Ask each electrician the same questions:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Is this a panel replacement, a service upgrade or both?",
+          "What did you base the new panel's size on?",
+          "Who applies for the permit and schedules the inspection, if they are required at my address?",
+          "Does the utility need to be involved?",
+          "How long should I expect the power to be off?",
+          "Will any existing circuits need changes to meet current code?",
+          "Are wall repairs, grounding work and circuit labels part of the quote?",
+          "How many open spaces will I have left when the work is finished?"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Permit rules depend on where the home is. The City of St. Louis and the communities around it have their own offices and requirements, so confirm the rules for your address before work is scheduled."
+      },
+      {
+        "type": "h2",
+        "text": "Get ready for the power to be off"
+      },
+      {
+        "type": "p",
+        "text": "Expect at least some time without electricity, and plan the day around it. Think about refrigerated medicine, medical equipment, a home office, pets, the sump pump and the garage door. If anyone in the home relies on powered medical equipment, bring that up in the first call."
+      },
+      {
+        "type": "p",
+        "text": "Clear a path to the panel as well. Moving shelves and storage bins ahead of time gives the electrician room to look at everything properly."
+      },
+      {
+        "type": "h2",
+        "text": "Start with a conversation about your home"
+      },
+      {
+        "type": "p",
+        "text": [
+          "If you are weighing an electrical panel upgrade in St. Louis, bring your lists and photos to Show Me Electrical. We can talk through what you have, what you want to add and which questions need an in-person look. Call 314-571-9756 or ",
+          {
+            "type": "link",
+            "text": "send your project details through our contact page",
+            "href": "/contact"
+          },
+          "."
+        ]
+      },
+      {
+        "type": "p",
+        "text": [
+          {
+            "type": "link",
+            "text": "Get a free quote",
+            "href": "/services/residential/electrical-panel-upgrades"
+          }
+        ]
+      }
+    ],
+    "compass": {
+      "release_hash": "sha256:4812075416dbce7226de1cfe8e6990c2736ce62da5d85f579ee652b1fb2cb4c9",
+      "draft_id": "ec820294-740b-4687-9c67-ef2c450735c1",
+      "draft_version": 4,
+      "keyword_id": "5e8a46a3-d736-4ecc-be9a-bcfc59db0f31"
+    }
   }
 ] /* compass:end */;
