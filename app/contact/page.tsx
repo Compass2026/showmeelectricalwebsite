@@ -3,6 +3,7 @@ import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import Reveal from "@/components/motion/Reveal";
 import InquiryForm from "@/components/site/InquiryForm";
+import { inquiryConfig } from "@/config/inquiry.config";
 import { site } from "@/config/site.config";
 import { pageMetadata } from "@/lib/metadata";
 import { contact } from "@/content/contact";
@@ -73,7 +74,7 @@ export default function ContactPage() {
               <p className="mt-3 max-w-xl leading-relaxed text-ink/75">{contact.form.intro}</p>
               <div className="mt-8">
                 <InquiryForm
-                  endpoint="/api/inquiry"
+                  endpoint={!inquiryConfig.forceMock && String(inquiryConfig.sourceLabel)==="showmeelectrical.com/contact" && process.env.VERCEL_ENV==="production" && process.env.SHOWME_COMPASS_INTAKE_ENABLED==="true" && process.env.SHOWME_COMPASS_FRESH_IDENTITY_ENABLED==="true" ? "/api/inquiry-v2" : "/api/inquiry"}
                   labels={contact.formLabels}
                   groups={inquiryServiceGroups}
                   fallback={{ phone: site.phone, phoneHref: site.phoneHref, email: site.email }}

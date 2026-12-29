@@ -105,6 +105,9 @@ export default function InquiryForm({
    * confused with the earlier attempt.
    */
   const attempted = useRef<string | null>(null);
+  const freshToken = useRef<string>("");
+  const submitting = useRef(false);
+  const fresh = endpoint === "/api/inquiry-v2";
   const alertRef = useRef<HTMLDivElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
@@ -138,7 +141,7 @@ export default function InquiryForm({
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (status === "submitting") return;
+    if (submitting.current || status === "submitting") return;
     // Capture the element now: React's synthetic event is not reliable
     // after an `await`, and server-reported errors must focus a real field.
     const form = event.currentTarget;
@@ -158,20 +161,35 @@ export default function InquiryForm({
     const fingerprint = JSON.stringify(data);
     if (attempted.current !== null && attempted.current !== fingerprint) {
       submissionId.current = newSubmissionId();
+      freshToken.current = "";
     }
     attempted.current = fingerprint;
 
+    submitting.current = true;
     setStatus("submitting");
     setFailure("");
     const honeypot = (form.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "";
 
     try {
+      // Two phases: a lost issuance response is harmless (no delivery). Once
+      // issued, retain the exact token even after timeout and never fall back
+      // to the old endpoint. Only an explicitly edited/new message reissues.
+      if(fresh && !freshToken.current) {
+        const issued = await fetch(endpoint+"?phase=issue",{
+          method:"POST",headers:{"content-type":"application/json"},
+          body:JSON.stringify({...data,website:honeypot,phase:"issue"}),
+          signal:AbortSignal.timeout(20000),
+        });
+        const tokenBody=await issued.json();
+        if(!issued.ok || tokenBody.ok!==true || typeof tokenBody.token!=="string") throw new Error("identity issuance unavailable");
+        freshToken.current=tokenBody.token;
+      }
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 20000);
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...data, website: honeypot, submissionId: submissionId.current }),
+        body: JSON.stringify({ ...data, website: honeypot, ...(fresh?{phase:"submit",token:freshToken.current}:{submissionId: submissionId.current}) }),
         signal: controller.signal,
       });
       clearTimeout(timer);
@@ -200,7 +218,7 @@ export default function InquiryForm({
         focusFirstInvalid(form, body.errors);
         return;
       }
-      if (res.status === 409 && body.code === "submission_changed") {
+      if (!fresh && res.status === 409 && body.code === "submission_changed") {
         // The server holds a different message under this id (an earlier
         // attempt reached it). Nothing was sent. Start a new id so the next
         // click sends this message as itself.
@@ -214,6 +232,8 @@ export default function InquiryForm({
     } catch {
       setFailure(labels.failure.network);
       setStatus("error");
+    } finally {
+      submitting.current=false;
     }
     // Values are untouched on every non-success path.
   }
@@ -244,6 +264,7 @@ export default function InquiryForm({
             setErrors({});
             setStatus("idle");
             submissionId.current = newSubmissionId();
+            freshToken.current = "";
             attempted.current = null;
             requestAnimationFrame(() => nameRef.current?.focus());
           }}

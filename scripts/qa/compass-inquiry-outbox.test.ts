@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
-import {accept,config,crmMirror,record,retryPage,runRetryRequest,secretMatches,INTAKE,SOURCE,PENDING,type Store,type RecordV1,type Mirror} from "../../lib/compass-inquiry-outbox";
+import {accept,config,crmMirror,record,retryPage,runRetryRequest,secretMatches,issueFreshIdentity,verifyFreshIdentity,INTAKE,SOURCE,PENDING,type Store,type RecordV1,type Mirror} from "../../lib/compass-inquiry-outbox";
 import type {EmailProvider, EmailPayload} from "../../lib/email-provider";
 const id="12345678-1234-4234-8123-123456789abc";
 const crmId="aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
 const data={name:"Synthetic QA",email:"qa@example.invalid",phone:"",service:"",details:"Fixture only"};
 const payload:EmailPayload={from:"test@example.invalid",to:["test@example.invalid"],subject:"Fixture",html:"<p>Fixture</p>",text:"Fixture"};
 const now=Date.parse("2026-12-29T01:00:00Z");
-function fixtures(){
+function fixtures(expected=id){
   const m=new Map<string,unknown>();
   const store:Store={
     async read<T>(key:string){return (m.get(key)??null) as T|null;},
@@ -20,7 +20,7 @@ function fixtures(){
   const logs:string[]=[];
   const sentKeys=new Set<string>();
   const provider:EmailProvider={kind:"mock",async send(_p,o){
-    sends++; assert.equal(o?.idempotencyKey,"inquiry/"+id);
+    sends++; assert.equal(o?.idempotencyKey,"inquiry/"+expected);
     if(mode==="conflict")return {data:null,error:{name:"invalid_idempotent_request",message:"changed idempotency key"}};
     if(mode==="fail")return {data:null,error:{name:"error",message:"fixture"},};
     if(mode==="offline")throw new Error("provider offline");
@@ -160,7 +160,7 @@ test("authenticated retry entrypoint drains proven CRM-only recovery without an 
  const response=await runRetryRequest(request("x".repeat(32)),options);
  assert.equal(response.status,200);assert.equal(response.headers.get("cache-control"),"no-store");
  const summary=await response.json();
- assert.deepEqual(summary,{ok:true,complete:1,pending:0,attention:0,expiredCrmUnverified:0,providerConfigured:false,oldestPendingAgeSeconds:null,scanned:1,hasMore:false});
+ assert.deepEqual(summary,{ok:true,complete:1,pending:0,attention:0,expiredCrmUnverified:0,crmCapturedEmailPending:0,expiredEmailCrmCaptured:0,providerConfigured:false,oldestPendingAgeSeconds:null,scanned:1,hasMore:false});
  assert.equal(providerCreations,0);assert.equal(f.sends,1);assert.equal(f.crmRows.size,1);assert(checkpointed);assert.equal(summaries.length,1);
 });
 test("authenticated retry 200 is not success for unresolved expired records; returned metrics and logs are aggregate",async()=>{
@@ -177,4 +177,53 @@ test("authenticated retry 200 is not success for unresolved expired records; ret
  assert.equal(summary.pending,0);assert.equal(summary.complete,0);assert.equal(logs.length,1);assert(checkpointed);
  assert.equal(f.sends,0);assert.equal(f.mirrors,0);
  assert(!JSON.stringify(summary).includes(r.id));assert(!JSON.stringify(logs).includes(r.data.email));
+});
+
+test("fresh identity is random, signed, source-bound and payload-bound; no legacy-shaped or expired token",()=>{
+ const secret="a".repeat(32), token=issueFreshIdentity(data,secret,now), fresh=verifyFreshIdentity(token,data,secret,now);
+ assert.match(fresh!,/^v2-[a-f0-9-]{36}$/);
+ assert.notEqual(fresh,verifyFreshIdentity(issueFreshIdentity(data,secret,now),data,secret,now));
+ assert.equal(verifyFreshIdentity(token,{...data,details:"changed"},secret,now),null);
+ assert.equal(verifyFreshIdentity(token,data,"b".repeat(32),now),null);
+ assert.equal(verifyFreshIdentity(token+"x",data,secret,now),null);
+ assert.equal(verifyFreshIdentity(id,data,secret,now),null);
+ assert.equal(verifyFreshIdentity(token,data,secret,now+8*24*60*60*1000),null);
+});
+test("fresh dual outage then CRM restore after cutoff captures exact inquiry once, no email resend",async()=>{
+ const fresh=verifyFreshIdentity(issueFreshIdentity(data,"a".repeat(32),now),data,"a".repeat(32),now)!;
+ const f=fixtures(fresh),r=record(fresh,data,payload,now);
+ f.setMode("offline");f.setCRM(true);
+ assert.equal((await accept(r,f.d)).complete,false);assert.equal(f.sends,1);assert.equal(f.mirrors,1);
+ f.advance(25);f.setCRM(false);
+ const first=await retryPage(f.d);
+ assert.equal(first.attention,1);assert.equal(first.expiredEmailCrmCaptured,1);assert.equal(first.crmCapturedEmailPending,1);assert.equal(first.expiredCrmUnverified,0);
+ assert.equal(f.sends,1);assert.equal(f.mirrors,2);assert.equal(f.crmRows.size,1);
+ assert.equal((await accept(r,f.d)).crmId,crmId);assert.equal(f.mirrors,2);assert.equal(f.sends,1);
+ assert.equal((await accept(record(fresh,{...data,details:"changed"},payload,now),f.d)).conflict,"submission_changed");
+ assert.equal(f.crmRows.get(fresh),r.fingerprint);
+});
+test("fresh email outage captures CRM, then status upgrades on same ID and completes",async()=>{
+ const fresh=verifyFreshIdentity(issueFreshIdentity(data,"a".repeat(32),now),data,"a".repeat(32),now)!;
+ const f=fixtures(fresh),r=record(fresh,data,payload,now);f.setMode("fail");
+ const captured=await accept(r,f.d);assert.equal(captured.crmId,crmId);assert.equal(captured.emailId,undefined);
+ assert.equal(f.crmRows.size,1);assert.equal(f.mirrors,1);f.setMode("ok");
+ assert.equal((await retryPage(f.d)).complete,1);assert.equal(f.crmRows.size,1);assert.equal(f.mirrors,2);
+ assert.equal((await accept(r,f.d)).emailId,"receipt");assert.equal(f.distinctSends,1);
+});
+test("legacy keys remain disjoint and never gain fresh CRM-only permission",async()=>{
+ const fresh=verifyFreshIdentity(issueFreshIdentity(data,"a".repeat(32),now),data,"a".repeat(32),now)!;
+ const legacy=fresh.slice(3),f=fixtures(legacy);f.setMode("offline");
+ assert.equal((await accept(record(legacy,data,payload,now),f.d)).crmId,undefined);assert.equal(f.mirrors,0);
+});
+
+test("fresh CRM mirror uses reserved submission namespace and never invents accepted status or consent",async()=>{
+ const secret="a".repeat(32),fresh=verifyFreshIdentity(issueFreshIdentity(data,secret,now),data,secret,now)!;
+ const fake=async (_url:RequestInfo|URL,init?:RequestInit)=>{
+   const input=JSON.parse(init!.body as string);
+   assert.equal(input.submission_id,fresh);assert.equal(input.email_status,"not_reported");assert.equal(input.email_provider_id,null);
+   assert.equal(new Headers(init?.headers).get("x-compass-source"),SOURCE);
+   assert(!("client_id" in input));assert(!("sms_consent" in input));
+   return Response.json({ok:true,inquiry_id:crmId,duplicate:false});
+ };
+ assert.equal(await crmMirror("fixture",fake)(record(fresh,data,payload,now),"not_reported"),crmId);
 });
