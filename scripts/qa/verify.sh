@@ -19,6 +19,7 @@ if [ "${FRESH:-0}" = "1" ]; then
   echo "fresh clone at $(git rev-parse HEAD) in $TMP/site"; npm ci --silent
 fi
 echo "== browser"; node scripts/qa/browser-launch.mjs --check
+echo "== durable inquiry mirror tests"; npm run -s qa:compass-outbox
 echo "== type checks"; npm run -s typecheck; node scripts/qa/typecheck-brand.mjs harbor-lane
 echo "== lint"; npm run -s lint
 echo "== crawl fixtures"; npm run -s qa:crawl:test

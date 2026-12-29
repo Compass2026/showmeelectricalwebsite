@@ -17,6 +17,9 @@ import {
   type EmailProvider,
 } from "@/lib/email-provider";
 
+import { accept, config as compassConfig, crmMirror, record as outboxRecord } from "@/lib/compass-inquiry-outbox";
+import { privateStore } from "@/lib/compass-inquiry-store";
+
 export const runtime = "nodejs";
 
 /**
@@ -238,6 +241,25 @@ export async function POST(request: NextRequest) {
     provider = resendProvider(apiKey);
   }
 
+  // Opt-in only for this exact production brand; all other paths retain the
+  // existing Resend-only behavior. Persist before sending, with no mock live effects.
+  if (isProduction && !inquiryConfig.forceMock && process.env.SHOWME_COMPASS_INTAKE_ENABLED === "true") {
+    if (!submissionId) return failure("Invalid submission id. Please reload the form and retry.",400);
+    try {
+      const c=compassConfig(process.env,String(inquiryConfig.sourceLabel));
+      if(!c) return failure("The contact form is not configured on this server.",500);
+      const out=await accept(outboxRecord(submissionId,data,payload),{
+        store:privateStore(c.blobToken).store,provider,mirror:crmMirror(c.token),
+        log:(code,id)=>console.error("[compass-outbox]",code,id),
+      });
+      if(out.conflict) return conflictResponse(out.conflict);
+      if(!out.emailId) return failure("The message could not be handed to our email service.",502);
+      return NextResponse.json({ok:true,id:out.emailId});
+    } catch {
+      console.error("[compass-outbox] inquiry_unavailable");
+      return failure("The message could not be handed to our email service.",502);
+    }
+  }
   try {
     const { data: sent, error, duplicate } = await provider.send(payload, sendOptions);
     if (error) {
