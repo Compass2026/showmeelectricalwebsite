@@ -8,12 +8,14 @@ export const PAGE = "https://showmeelectrical.com/contact";
 export const PENDING = "showme-intake/v1/pending/";
 const EMAIL = "showme-intake/v1/email/";
 const DONE = "showme-intake/v1/done/";
+const CRM = "showme-intake/v1/crm/";
 const BLOCKED = "showme-intake/v1/blocked/";
 export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const RETRY_WINDOW = 23 * 60 * 60 * 1000;
 type Fingerprint = { fingerprint: string };
 export type RecordV1 = Fingerprint & { id: string; createdAt: string; data: InquiryInput; payload: EmailPayload };
 type Receipt = Fingerprint & { emailId: string };
+type CrmReceipt = Receipt & { inquiryId: string };
 type Complete = Receipt & { inquiryId: string };
 export interface Store {
   read<T>(key: string): Promise<T | null>;
@@ -48,7 +50,7 @@ function check(r: RecordV1, expectedId: string) {
       r.fingerprint !== hash(r.id, r.data, r.payload)) throw new Error("outbox integrity");
 }
 const key = (prefix: string, id: string) => prefix + id + ".json";
-export type Mirror = (r: RecordV1, status: "accepted" | "failed", emailId?: string) => Promise<string>;
+export type Mirror = (r: RecordV1, status: "accepted" | "failed" | "not_reported", emailId?: string) => Promise<string>;
 export function crmMirror(token: string, send: typeof fetch = fetch): Mirror {
   return async (r, status, emailId) => {
     const result = await send(INTAKE, {
@@ -65,7 +67,8 @@ export function crmMirror(token: string, send: typeof fetch = fetch): Mirror {
     return v.inquiry_id;
   };
 }
-export type Outcome = { emailId?: string; complete: boolean; conflict?: InquiryConflictCode; attention?: boolean };
+export type AttentionReason = "provider_payload_conflict" | "expired_email_crm_unverified";
+export type Outcome = { emailId?: string; complete: boolean; conflict?: InquiryConflictCode; attention?: boolean; attentionReason?: AttentionReason };
 type Deps = { store: Store; provider: EmailProvider; mirror: Mirror; now?: () => number; log?: (code: string, id: string) => void };
 function same(v: Fingerprint,r: RecordV1) { return v.fingerprint === r.fingerprint; }
 export async function accept(r: RecordV1, d: Deps): Promise<Outcome> {
@@ -91,7 +94,7 @@ export async function deliver(r: RecordV1,d: Deps): Promise<Outcome> {
   check(r,r.id);
   const {store,provider,mirror}=d;
   const log=d.log??(()=>{});
-  const pending=key(PENDING,r.id), emailKey=key(EMAIL,r.id), doneKey=key(DONE,r.id), blockedKey=key(BLOCKED,r.id);
+  const pending=key(PENDING,r.id), emailKey=key(EMAIL,r.id), doneKey=key(DONE,r.id), blockedKey=key(BLOCKED,r.id), crmKey=key(CRM,r.id);
   const done=await store.read<Complete>(doneKey);
   if (done) {
     if (!same(done,r)) throw new Error("outbox integrity");
@@ -101,15 +104,25 @@ export async function deliver(r: RecordV1,d: Deps): Promise<Outcome> {
   const blocked=await store.read<Fingerprint>(blockedKey);
   if (blocked) {
     if (!same(blocked,r)) throw new Error("outbox integrity");
-    return {complete:false,attention:true,conflict:"submission_changed"};
+    return {complete:false,attention:true,conflict:"submission_changed",attentionReason:"provider_payload_conflict"};
   }
   let receipt=await store.read<Receipt>(emailKey);
-  if (receipt && !same(receipt,r)) throw new Error("outbox integrity");
+  if (receipt && (!same(receipt,r) || typeof receipt.emailId!=="string" || !receipt.emailId)) throw new Error("outbox integrity");
+  const priorCrm=await store.read<CrmReceipt>(crmKey);
+  if (priorCrm && (!same(priorCrm,r) || !UUID.test(priorCrm.inquiryId) || typeof priorCrm.emailId!=="string" || !priorCrm.emailId || (receipt && priorCrm.emailId!==receipt.emailId))) throw new Error("outbox integrity");
+  // This durable receipt is created only after matching email acceptance and
+  // a successful CRM commit. If finalization was interrupted, both effects
+  // are already proven. The original email receipt need not still be present.
+  if (priorCrm) receipt={fingerprint:priorCrm.fingerprint,emailId:priorCrm.emailId};
   if (!receipt) {
     // Never retry an uncertain provider submission past its 24-hour key window.
     if ((d.now??Date.now)()-Date.parse(r.createdAt)>=RETRY_WINDOW) {
-      log("email_receipt_expired_attention",r.id);
-      return {complete:false,attention:true};
+      // A legacy browser UUID may have been used before the durable route.
+      // Without acceptance or an exact CRM receipt, neither an expired key nor
+      // this local fingerprint proves which payload was delivered. Do not blind
+      // mirror, resend, or discard the record. Operators must reconcile it.
+      log("expired_email_crm_unverified_attention",r.id);
+      return {complete:false,attention:true,attentionReason:"expired_email_crm_unverified"};
     }
     try {
       const sent=await provider.send(r.payload,{idempotencyKey:"inquiry/"+r.id});
@@ -118,7 +131,7 @@ export async function deliver(r: RecordV1,d: Deps): Promise<Outcome> {
         // The old email-only route may have previously used this key; do not mirror a changed payload.
         await store.create(blockedKey,{fingerprint:r.fingerprint}).catch(()=>log("block_receipt_failed_attention",r.id));
         log("provider_payload_conflict_attention",r.id);
-        return {complete:false,conflict,attention:true};
+        return {complete:false,conflict,attention:true,attentionReason:"provider_payload_conflict"};
       }
       if (conflict==="in_progress") return {complete:false,conflict};
       if (!sent.error && sent.data?.id) {
@@ -134,12 +147,30 @@ export async function deliver(r: RecordV1,d: Deps): Promise<Outcome> {
       log("email_or_receipt_retry",r.id);
     }
   }
-  // Existing CRM duplicate receipt advances email_status monotonically; same
-  // immutable submission id and data on every retry. No client_id or SMS consent.
+  // Do not invent failed or accepted status from an unknown provider response.
+  // A browser UUID may predate activation, and an ambiguous timeout may conceal
+  // a changed-key conflict. Until receipt proves the immutable email payload,
+  // retain the original in monitored storage instead of creating a dubious CRM lead.
+  if (!receipt) {
+    log("email_identity_unverified_retry",r.id);
+    return {complete:false};
+  }
+  // Only the exclusively bound source submits this exact immutable ID and data.
+  // A durable accepted email receipt permits CRM-only retries even after 23h.
+  // The same source + submission ID is atomic in CRM; never re-send email.
   let inquiryId: string;
-  try { inquiryId=await mirror(r,receipt?"accepted":"failed",receipt?.emailId); }
-  catch { log("crm_mirror_retry",r.id); return {emailId:receipt?.emailId,complete:false}; }
-  if (!receipt) return {complete:false};
+  try {
+    if (priorCrm) inquiryId=priorCrm.inquiryId;
+    else {
+      inquiryId=await mirror(r,"accepted",receipt.emailId);
+      if (!UUID.test(inquiryId)) throw new Error("CRM receipt invalid");
+      const candidate={fingerprint:r.fingerprint,emailId:receipt.emailId,inquiryId};
+      if (!await store.create(crmKey,candidate)) {
+        const known=await store.read<CrmReceipt>(crmKey);
+        if (!known || !same(known,r) || known.emailId!==receipt.emailId || known.inquiryId!==inquiryId) throw new Error("CRM receipt mismatch");
+      }
+    }
+  } catch { log("crm_mirror_retry",r.id); return {emailId:receipt.emailId,complete:false}; }
   const terminal={fingerprint:r.fingerprint,emailId:receipt.emailId,inquiryId};
   if (!await store.create(doneKey,terminal)) {
     const existing=await store.read<Complete>(doneKey);
@@ -151,7 +182,10 @@ export async function deliver(r: RecordV1,d: Deps): Promise<Outcome> {
 }
 export async function retryPage(d: Deps,cursor?:string) {
   const page=await d.store.list(cursor);
-  let complete=0,pending=0,attention=0;
+  let complete=0,pending=0,attention=0,expiredCrmUnverified=0;
+  let oldestPendingAgeSeconds:number|null=null;
+  const now=(d.now??Date.now)();
+  const includeAge=(r:RecordV1)=>{const age=Math.max(0,Math.floor((now-Date.parse(r.createdAt))/1000)); oldestPendingAgeSeconds=oldestPendingAgeSeconds===null?age:Math.max(age,oldestPendingAgeSeconds);};
   for (const k of page.keys) {
     const id=k.slice(PENDING.length,-5);
     if (!k.startsWith(PENDING)||!k.endsWith(".json")||!UUID.test(id)) {attention++;continue;}
@@ -159,9 +193,52 @@ export async function retryPage(d: Deps,cursor?:string) {
       const r=await d.store.read<RecordV1>(k);
       if (!r) continue;
       check(r,id);
-      const out=await deliver(r,d);
-      if(out.complete) complete++; else if(out.attention) attention++; else pending++;
+      try {
+        const out=await deliver(r,d);
+        if(out.complete) complete++; else {
+          includeAge(r);
+          if(out.attention) {
+            attention++;
+            if(out.attentionReason==="expired_email_crm_unverified") expiredCrmUnverified++;
+          } else pending++;
+        }
+      } catch {includeAge(r);attention++;d.log?.("retry_attention",id);}
     } catch {attention++;d.log?.("retry_attention",id);}
   }
-  return {complete,pending,attention,cursor:page.cursor};
+  return {complete,pending,attention,expiredCrmUnverified,oldestPendingAgeSeconds,scanned:page.keys.length,cursor:page.cursor};
+}
+
+// The route's actual handler, injected for isolated tests. Factories are never
+// called on a disabled or unauthorized request; provider availability is
+// independent of CRM-only restoration. No secrets or cursor return to caller.
+type RetryBox={store:Store;cursor():Promise<string|undefined>;checkpoint(cursor?:string):Promise<void>};
+type RetryRequestDeps={
+  env:Record<string,string|undefined>;sourceLabel:string;forceMock:boolean;apiKey:string|undefined;
+  openStore(token:string):RetryBox;
+  providerFor(apiKey:string):EmailProvider;
+  mirrorFor(token:string):Mirror;
+  now?:()=>number;
+  log?:(code:string,id:string)=>void;
+  logSummary?:(summary:Record<string,unknown>)=>void;
+};
+const retryReply=(body:object,status=200)=>Response.json(body,{status,headers:{"Cache-Control":"no-store"}});
+export async function runRetryRequest(request:Request,d:RetryRequestDeps) {
+  try {
+    const c=config(d.env,d.sourceLabel);
+    if (!c || d.forceMock || !secretMatches(request.headers.get("authorization")??"","Bearer "+c.retrySecret))
+      return retryReply({ok:false},404);
+    const apiKey=d.apiKey?.trim();
+    const provider:EmailProvider=apiKey?d.providerFor(apiKey):{kind:"resend",async send(){throw new Error("provider_unconfigured");}};
+    const box=d.openStore(c.blobToken);
+    const result=await retryPage({store:box.store,provider,mirror:d.mirrorFor(c.token),now:d.now,log:d.log},await box.cursor());
+    await box.checkpoint(result.cursor);
+    const summary={complete:result.complete,pending:result.pending,attention:result.attention,
+      expiredCrmUnverified:result.expiredCrmUnverified,providerConfigured:!!apiKey,
+      oldestPendingAgeSeconds:result.oldestPendingAgeSeconds,scanned:result.scanned,hasMore:!!result.cursor};
+    if (!summary.providerConfigured || summary.attention || summary.pending) d.logSummary?.(summary);
+    return retryReply({ok:true,...summary});
+  } catch {
+    d.log?.("retry_unavailable","");
+    return retryReply({ok:false,error:"retry_unavailable"},503);
+  }
 }
