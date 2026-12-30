@@ -79,6 +79,8 @@ export interface RelatedLink {
 export interface ServicePageContent {
   /** ISO date of the last substantive content revision, when known. */
   modifiedAt?: string;
+  /** Optional opt-out from nonessential reveal motion; rendered content is the same. */
+  staticMotion?: boolean;
   /** Route segment, e.g. "residential" or "electrical-panel-upgrades". */
   slug: string;
   /** Path from the site root, e.g. "/services/residential". */
@@ -176,6 +178,9 @@ export interface ServicePageContent {
   cta: {
     heading: string;
     body: string;
+    /** Optional same-site consultation link/label; existing pages keep defaults. */
+    href?: string;
+    label?: string;
   };
 
   /** Render order. Sections not listed are not rendered. */

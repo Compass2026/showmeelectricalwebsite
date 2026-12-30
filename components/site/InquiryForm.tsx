@@ -13,6 +13,8 @@ import {
   type ServiceOptionGroup,
 } from "@/lib/inquiry";
 import { trackEvent } from "@/lib/analytics";
+import { site } from "@/config/site.config";
+import { lightingLandingPath } from "@/lib/lighting-attribution";
 
 /**
  * INQUIRY FORM — reusable. Every visible string comes from `labels`; the
@@ -186,10 +188,12 @@ export default function InquiryForm({
       if (res.ok && body.ok === true) {
         // Only a confirmed delivery counts. No visitor details are sent to
         // analytics — the service choice is a fixed list, never free text.
+        const landingPath = lightingLandingPath(window.location.href, window.location.origin, site.name);
         trackEvent("form_submit", {
           form_id: "inquiry",
           service: data.service || undefined,
           page_path: window.location.pathname,
+          ...(landingPath ? { landing_path: landingPath } : {}),
         });
         setStatus("success");
         return;

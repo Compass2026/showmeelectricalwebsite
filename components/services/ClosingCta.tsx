@@ -6,9 +6,13 @@ import { site } from "@/config/site.config";
 export default function ClosingCta({
   heading,
   body,
+  primaryHref = site.primaryCta.href,
+  primaryLabel = site.primaryCta.label,
 }: {
   heading: string;
   body: string;
+  primaryHref?: string;
+  primaryLabel?: string;
 }) {
   return (
     <section
@@ -27,7 +31,7 @@ export default function ClosingCta({
             {body}
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-4">
-            <Button href={site.primaryCta.href}>{site.primaryCta.label}</Button>
+            <Button href={primaryHref}>{primaryLabel}</Button>
             <Button href={site.phoneHref} variant="secondary">
               {site.phone}
             </Button>

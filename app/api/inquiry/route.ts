@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import { site } from "@/config/site.config";
+import { lightingLandingPath } from "@/lib/lighting-attribution";
 import { inquiryConfig } from "@/config/inquiry.config";
 import {
   normaliseInquiry,
@@ -170,6 +172,8 @@ export async function POST(request: NextRequest) {
     ? recipientEnv.split(",").map((a) => a.trim()).filter(Boolean)
     : [...inquiryConfig.recipients];
   const from = readEnv(inquiryConfig.env.from) || inquiryConfig.from;
+  const landing = lightingLandingPath(request.headers.get("referer"), request.headers.get("origin"), site.name, mode === "mock");
+  const sourceLabel = landing ? "showmeelectrical.com" + landing + " (via /contact)" : inquiryConfig.sourceLabel;
   const subject = [inquiryConfig.subjectPrefix, data.service || null, data.name]
     .filter(Boolean)
     .join(" — ");
@@ -191,7 +195,7 @@ export async function POST(request: NextRequest) {
           ${row("Project details", data.details)}
         </table>
         <p style="margin:20px 16px 0;font-size:12px;color:#8a94a6;">
-          Submitted via ${esc(inquiryConfig.sourceLabel)}${data.email ? " · Reply to this email to answer the visitor." : " · No email given — reply by phone."}
+          Submitted via ${esc(sourceLabel)}${data.email ? " · Reply to this email to answer the visitor." : " · No email given — reply by phone."}
         </p>
       </div>
     </div>
@@ -208,10 +212,11 @@ export async function POST(request: NextRequest) {
     "Project details:",
     data.details,
     "",
-    `Submitted via ${inquiryConfig.sourceLabel}`,
+    `Submitted via ${sourceLabel}`,
   ].join("\n");
 
-  // The payload is built ONLY from normalised data and configuration, so an
+  // The payload is built only from normalised data, configuration and an
+  // allowlisted Contact context, so an
   // unchanged retry produces byte-identical content and the provider
   // recognises it under the same key; an edited message differs and is
   // refused under a used key.
