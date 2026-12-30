@@ -92,6 +92,7 @@ export const commercial: ServicePageContent = {
       },
       {
         name: "Commercial Lighting & LED Retrofits",
+        href: "/services/commercial/commercial-lighting",
         problem:
           "A warehouse floor or showroom that is dim, costly to run, or losing a fixture every few weeks.",
         solution:

@@ -26,9 +26,13 @@ export interface PageHeroContent {
 export default function PageHero({
   hero,
   breadcrumbs,
+  primaryHref = site.primaryCta.href,
+  primaryLabel = site.primaryCta.label,
 }: {
   hero: PageHeroContent;
   breadcrumbs: Crumb[];
+  primaryHref?: string;
+  primaryLabel?: string;
 }) {
   return (
     <section className="relative overflow-hidden bg-primary-950">
@@ -65,7 +69,7 @@ export default function PageHero({
           </Reveal>
 
           <Reveal immediate delay={0.25} className="mt-7 flex flex-wrap gap-4">
-            <Button href={site.primaryCta.href}>{site.primaryCta.label}</Button>
+            <Button href={primaryHref}>{primaryLabel}</Button>
             <Button href={site.phoneHref} variant="secondary">
               {site.phone}
             </Button>

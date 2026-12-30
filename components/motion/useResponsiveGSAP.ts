@@ -1,6 +1,7 @@
 "use client";
 
 import type { RefObject } from "react";
+import { useStaticPageMotion } from "./StaticPageMotion";
 import { gsap, useGSAP, scheduleScrollTriggerRefresh } from "./gsap";
 import { motion as motionCfg } from "@/config/theme.config";
 
@@ -38,9 +39,10 @@ export function useResponsiveGSAP(
   setup: (conditions: MotionConditions) => void,
   dependencies: unknown[] = []
 ) {
+  const staticPage = useStaticPageMotion();
   useGSAP(
     () => {
-      if (!motionCfg.enabled) return;
+      if (staticPage || !motionCfg.enabled) return;
 
       const bp = motionCfg.mobileBreakpoint;
       const mm = gsap.matchMedia();

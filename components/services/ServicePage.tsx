@@ -1,4 +1,5 @@
 import SiteHeader from "@/components/site/SiteHeader";
+import StaticPageMotion from "@/components/motion/StaticPageMotion";
 import SiteFooter from "@/components/site/SiteFooter";
 import Section from "@/components/site/Section";
 import TrustBar from "@/components/home/TrustBar";
@@ -61,6 +62,8 @@ export default function ServicePage({
             key={key}
             hero={content.hero}
             breadcrumbs={content.breadcrumbs}
+            primaryHref={content.cta.href}
+            primaryLabel={content.cta.label}
           />
         );
 
@@ -161,6 +164,8 @@ export default function ServicePage({
             key={key}
             heading={content.cta.heading}
             body={content.cta.body}
+            primaryHref={content.cta.href}
+            primaryLabel={content.cta.label}
           />
         );
     }
@@ -173,7 +178,7 @@ export default function ServicePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <SiteHeader />
-      <main id="main">{content.sections.map(render)}</main>
+      {content.staticMotion ? <StaticPageMotion><main id="main">{content.sections.map(render)}</main></StaticPageMotion> : <main id="main">{content.sections.map(render)}</main>}
       <SiteFooter />
     </>
   );
