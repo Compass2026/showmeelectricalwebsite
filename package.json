@@ -16,10 +16,12 @@
     "qa:forms": "node scripts/qa/forms.test.mjs",
     "qa:provider": "tsx scripts/qa/provider.test.mjs",
     "qa:mock-provider": "node scripts/qa/mock-provider.mjs",
-    "verify": "bash scripts/qa/verify.sh"
+    "verify": "bash scripts/qa/verify.sh",
+    "qa:compass-outbox": "node --import tsx --test scripts/qa/compass-inquiry-outbox.test.ts && node --import tsx scripts/qa/compass-inquiry-route.test.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
+    "@vercel/blob": "2.8.1",
     "gsap": "^3.15.0",
     "next": "^15.4.6",
     "react": "^19.1.1",
