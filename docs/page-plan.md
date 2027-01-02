@@ -80,7 +80,7 @@ is registered in `content/services/index.ts` `serviceDetailPages`.
 
 | # | Service | Primary keyword | Vol/mo | Proposed URL |
 |---|---|---|---|---|
-| 1 | Electrical Repair & Troubleshooting | electrical repair st louis | low | `/services/residential/electrical-repair` |
+| 1 | Electrical Repair & Troubleshooting | electrical repair st louis | low | `/services/residential/electrical-repair` ✅ Built 2027-01 (Compass CRM website updates) |
 | 2 | Emergency Electrical Service | emergency electrician st louis | 20 · **money kw #4** | `/services/residential/emergency-electrical-service` |
 | 3 | Electrical Panel Upgrades & Replacement | electrical panel upgrade st louis | <10 · **money kw #5** | `/services/residential/electrical-panel-upgrades` ✅ Built (template Batch B — the representative child page; content from the hub's approved copy only) |
 | 4 | Circuit Breaker Repair & Replacement | circuit breaker replacement st louis | low | `/services/residential/circuit-breaker-replacement` |
@@ -88,8 +88,8 @@ is registered in `content/services/index.ts` `serviceDetailPages`.
 | 6 | New Construction Wiring | new construction electrical st louis | low | `/services/residential/new-construction-wiring` |
 | 7 | Remodel & Home Addition Electrical | remodel electrician st louis | low | `/services/residential/remodel-and-addition-electrical` |
 | 8 | Lighting & Fixture Installation | light fixture installation st louis | low | `/services/residential/lighting-installation` |
-| 9 | Ceiling Fan Installation | ceiling fan installation st louis | 40 · best service term | `/services/residential/ceiling-fan-installation` |
-| 10 | Outlet & Switch Installation | outlet installation st louis | low | `/services/residential/outlet-and-switch-installation` |
+| 9 | Ceiling Fan Installation | ceiling fan installation st louis | 40 · best service term | `/services/residential/ceiling-fan-installation` ✅ Built 2027-01 (Compass CRM website updates) |
+| 10 | Outlet & Switch Installation | outlet installation st louis | low | `/services/residential/outlet-and-switch-installation` ✅ Built 2027-01 (Compass CRM website updates) |
 | 11 | Smart Home & Security Wiring | smart home wiring st louis | low | `/services/residential/smart-home-wiring` |
 | 12 | EV Charger Installation | ev charger installation st louis | 20 | `/services/residential/ev-charger-installation` |
 | 13 | Generator Installation | generator installation st louis | 10 | `/services/residential/generator-installation` |
@@ -104,7 +104,7 @@ they are confirmed.
 | # | Service | Primary keyword | Vol/mo | Proposed URL |
 |---|---|---|---|---|
 | 14 | Commercial Electrical Services | commercial electrician st louis | 10 · **money kw #6** | *(this is the hub, `/services/commercial`)* |
-| 15 | Tenant Build-Outs | tenant build out electrical st louis | low | `/services/commercial/tenant-build-outs` |
+| 15 | Tenant Build-Outs | tenant build out electrical st louis | low | `/services/commercial/tenant-build-outs` ✅ Built 2027-01 (Compass CRM website updates) |
 | 16 | Commercial Lighting & LED Retrofits | commercial lighting st louis | low | `/services/commercial/commercial-lighting` |
 | 17 | Commercial Panel & Service Upgrades | commercial electrical panel st louis | low | `/services/commercial/panel-and-service-upgrades` |
 | 18 | Electrical Code Compliance & Inspections | electrical inspection st louis | low | `/services/commercial/code-compliance-and-inspections` |

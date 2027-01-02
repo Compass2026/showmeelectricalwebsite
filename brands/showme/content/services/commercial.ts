@@ -30,11 +30,12 @@ import { trustPoints, processSteps } from "@/content/shared";
 export const commercial: ServicePageContent = {
   slug: "commercial",
   path: "/services/commercial",
+  modifiedAt: "2027-01-02",
 
   seo: {
     title: "Commercial Electrician St. Louis, MO | Show Me Electrical",
     description:
-      "Commercial electrician in St. Louis for tenant build-outs, LED retrofits, panel & service upgrades, code inspections and maintenance. Free consultation.",
+      "Commercial electrician in St. Louis for retail fit-outs, warehouse lighting, office rewiring, build-outs and panel upgrades. Free consultation.",
     keyword: "commercial electrician st louis",
     supporting: [
       "electrical contractor st louis",
@@ -64,7 +65,7 @@ export const commercial: ServicePageContent = {
     eyebrow: "Commercial electrical services",
     headline: "Commercial Electrician in St. Louis, MO",
     intro:
-      "Scalable, efficient electrical for Missouri businesses — retail fit-outs, warehouse lighting, office rewiring and the panel and service upgrades behind them — so your space meets today's demands while planning for tomorrow's growth. Owner-led, on schedule, and up to code.",
+      "Show Me Electrical is an owner-led commercial electrician for St. Louis businesses. We handle retail fit-outs, tenant build-outs, warehouse lighting, office rewiring and the panel and service upgrades behind them, so your space meets today's demands while planning for tomorrow's growth. A Master Electrician leads every project, and every job starts with a free consultation.",
     /**
      * Replaced 2026-10-15. The previous photo was a named national
      * retailer's store with its trademark and signage legible — our work,
@@ -89,6 +90,7 @@ export const commercial: ServicePageContent = {
           "The lease is signed, the space is a shell or the last tenant's layout, and the opening date is already on the calendar.",
         solution:
           "Complete electrical for retail, office and warehouse build-outs — new circuits, lighting, receptacles and equipment connections — coordinated with your general contractor and inspected before you open.",
+        href: "/services/commercial/tenant-build-outs",
       },
       {
         name: "Commercial Lighting & LED Retrofits",
@@ -171,6 +173,10 @@ export const commercial: ServicePageContent = {
       {
         q: "Do you handle commercial electrical projects in St. Louis?",
         a: "Yes. We specialize in commercial electrical work such as new construction wiring, tenant build-outs, lighting upgrades, breaker panels, and code compliance for businesses across St. Louis.",
+      },
+      {
+        q: "Do you work in retail buildings, warehouses and offices?",
+        a: "Yes. Our commercial work includes retail fit-outs, warehouse lighting and office rewiring, along with tenant build-outs, LED retrofits, and breaker panel and service upgrades.",
       },
       {
         q: "Are you licensed and insured for commercial work?",

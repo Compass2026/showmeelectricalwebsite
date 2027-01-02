@@ -88,6 +88,7 @@ export const residential: ServicePageContent = {
           "Something isn't right — a dead outlet, a switch that feels warm, lights that flicker when the air conditioner starts — and you can't tell whether it's a nuisance or a hazard.",
         solution:
           "We find the cause, not just the symptom, and fix it so it stays fixed. If it's a warning sign of something bigger, we'll tell you straight.",
+        href: "/services/residential/electrical-repair",
       },
       {
         name: "Emergency Electrical Service",
@@ -145,6 +146,7 @@ export const residential: ServicePageContent = {
           "A room that needs air moving, a fan that wobbles, or a ceiling with no box rated to hold one.",
         solution:
           "Fan-rated boxes, new switch legs where needed, and fans hung level and quiet — indoors or on a covered patio.",
+        href: "/services/residential/ceiling-fan-installation",
       },
       {
         name: "Outlet & Switch Installation",
@@ -152,6 +154,7 @@ export const residential: ServicePageContent = {
           "Not enough outlets, two-prong outlets, no GFCI protection near water, or extension cords doing a permanent job.",
         solution:
           "New and replacement outlets and switches, GFCI protection where code requires it, dimmers and USB outlets.",
+        href: "/services/residential/outlet-and-switch-installation",
       },
       {
         name: "Smart Home & Security Wiring",

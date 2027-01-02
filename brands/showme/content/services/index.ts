@@ -2,6 +2,10 @@ import type { ServicePageContent } from "@/content/services/types";
 import { residential } from "./residential";
 import { commercial } from "./commercial";
 import { industrial } from "./industrial";
+import { electricalRepair } from "./electrical-repair";
+import { ceilingFanInstallation } from "./ceiling-fan-installation";
+import { outletSwitchInstallation } from "./outlet-and-switch-installation";
+import { tenantBuildOuts } from "./tenant-build-outs";
 import { electricalPanelUpgrades } from "./electrical-panel-upgrades";
 import { commercialLighting } from "./commercial-lighting";
 
@@ -31,6 +35,10 @@ export const servicePages: readonly ServicePageContent[] = [
 ];
 
 export const serviceDetailPages: readonly ServicePageContent[] = [
+  electricalRepair,
+  ceilingFanInstallation,
+  outletSwitchInstallation,
+  tenantBuildOuts,
   electricalPanelUpgrades,
   commercialLighting,
 ];
